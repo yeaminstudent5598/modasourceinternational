@@ -1,32 +1,24 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Plus, Trash2, Edit, Loader2, X } from "lucide-react";
+import { Loader2, Trash2, UploadCloud, Image as ImageIcon } from "lucide-react";
 
-interface Banner {
-  _id: string;
-  title: string;
-  subtitle: string;
-  imageUrl: string;
-  isActive: boolean;
-}
-
-export default function BannerAdminPage() {
-  const [banners, setBanners] = useState<Banner[]>([]);
+export default function BannersAdminPage() {
+  const [banners, setBanners] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [isFormOpen, setIsFormOpen] = useState(false);
-  const [formData, setFormData] = useState({ title: "", subtitle: "", imageUrl: "" });
   const [submitting, setSubmitting] = useState(false);
-  const [editId, setEditId] = useState<string | null>(null);
+  
+  const [title, setTitle] = useState("");
+  const [subtitle, setSubtitle] = useState("");
+  const [file, setFile] = useState<File | null>(null);
 
-  // Fetch Banners
+  // Database theke banner gulo niye asha
   const fetchBanners = async () => {
-    setLoading(true);
     try {
       const res = await fetch("/api/v1/banners");
       const data = await res.json();
       if (data.success) {
-        setBanners(data.data);
+         setBanners(data.data);
       }
     } catch (error) {
       console.error("Failed to fetch banners", error);
@@ -39,199 +31,198 @@ export default function BannerAdminPage() {
     fetchBanners();
   }, []);
 
-  // Open form for Add
-  const handleAddNew = () => {
-    setEditId(null);
-    setFormData({ title: "", subtitle: "", imageUrl: "" });
-    setIsFormOpen(!isFormOpen);
-  };
-
-  // Open form for Edit
-  const handleEdit = (banner: Banner) => {
-    setEditId(banner._id);
-    setFormData({
-      title: banner.title || "",
-      subtitle: banner.subtitle || "",
-      imageUrl: banner.imageUrl || "",
-    });
-    setIsFormOpen(true);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  // Add or Update Banner
+  // Notun banner upload kora
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!file) return alert("Please select an image or video file.");
+    
     setSubmitting(true);
-    try {
-      const url = editId ? `/api/v1/banners/${editId}` : "/api/v1/banners";
-      const method = editId ? "PUT" : "POST";
 
-      const res = await fetch(url, {
-        method,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+    const formData = new FormData();
+    formData.append("title", title);
+    formData.append("subtitle", subtitle);
+    formData.append("file", file);
+
+    try {
+      const res = await fetch("/api/v1/banners", {
+        method: "POST",
+        body: formData, 
       });
       const data = await res.json();
-
+      
       if (data.success) {
-        setIsFormOpen(false);
-        setEditId(null);
-        setFormData({ title: "", subtitle: "", imageUrl: "" });
-        fetchBanners(); // Refresh list
+        // State clear kora
+        setTitle(""); 
+        setSubtitle(""); 
+        setFile(null);
+        
+        // Input file html element reset kora
+        const fileInput = document.getElementById('file-upload') as HTMLInputElement;
+        if (fileInput) fileInput.value = '';
+        
+        fetchBanners(); // Notun data anar jonno refresh
+        alert("Banner uploaded successfully!");
       } else {
-        alert(data.message || "Something went wrong!");
+        alert(data.message || "Failed to upload banner");
       }
     } catch (error) {
-      console.error("Error saving banner", error);
+      console.error(error);
+      alert("Something went wrong!");
     } finally {
       setSubmitting(false);
     }
   };
 
-  // Delete Banner
+  // Banner delete kora
   const handleDelete = async (id: string) => {
     if (!confirm("Are you sure you want to delete this banner?")) return;
+    
     try {
       const res = await fetch(`/api/v1/banners/${id}`, { method: "DELETE" });
       const data = await res.json();
       if (data.success) {
-        fetchBanners(); // Refresh list
+        fetchBanners(); // Delete er por list refresh kora
       } else {
-        alert(data.message || "Failed to delete");
+        alert("Failed to delete banner");
       }
     } catch (error) {
-      console.error("Error deleting banner", error);
+      console.error(error);
+      alert("Error deleting banner");
     }
   };
 
   return (
-    <div className="space-y-6">
+    <div className="max-w-6xl mx-auto space-y-8 pb-12">
       {/* Header */}
-      <div className="flex justify-between items-center bg-white p-6 rounded-lg shadow-sm border border-neutral-100">
+      <div className="bg-white p-6 rounded-lg shadow-sm border border-neutral-100 flex justify-between items-center">
         <div>
-          <h1 className="text-2xl font-semibold text-neutral-800">Manage Banners</h1>
-          <p className="text-neutral-500 text-sm mt-1">Add, edit, or remove homepage hero banners.</p>
+          <h1 className="text-2xl font-semibold text-neutral-800 flex items-center gap-2">
+            <ImageIcon className="text-amber-600" size={28} />
+            Manage Hero Banners
+          </h1>
+          <p className="text-neutral-500 text-sm mt-1">Upload image or video for the home page slider.</p>
         </div>
-        <button
-          onClick={handleAddNew}
-          className="flex items-center gap-2 bg-neutral-900 text-white px-4 py-2 rounded-md hover:bg-amber-600 transition-colors"
-        >
-          {isFormOpen && !editId ? <X size={18} /> : <Plus size={18} />}
-          {isFormOpen && !editId ? "Cancel" : "Add New Banner"}
-        </button>
       </div>
 
-      {/* Form (Add/Edit) */}
-      {isFormOpen && (
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-neutral-100 animate-in fade-in slide-in-from-top-4">
-          <div className="flex justify-between items-center mb-4">
-            <h2 className="text-lg font-medium text-neutral-800">
-              {editId ? "Edit Banner" : "Create New Banner"}
-            </h2>
-            {editId && (
-              <button onClick={handleAddNew} className="text-neutral-400 hover:text-neutral-800">
-                <X size={20} />
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        {/* Upload Form Box */}
+        <div className="lg:col-span-1">
+          <div className="bg-white p-6 rounded-lg shadow-sm border border-neutral-100 sticky top-24">
+            <h2 className="text-lg font-semibold mb-6 border-b border-neutral-100 pb-2">Add New Banner</h2>
+            <form onSubmit={handleSubmit} className="space-y-5">
+              
+              <div>
+                <label className="text-sm font-medium text-neutral-700 block mb-1.5">Banner Title</label>
+                <input 
+                  type="text" 
+                  value={title} 
+                  onChange={(e) => setTitle(e.target.value)} 
+                  placeholder="e.g., Excellence in Thread" 
+                  className="w-full border border-neutral-200 px-4 py-2.5 rounded-md outline-none focus:border-amber-500 text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="text-sm font-medium text-neutral-700 block mb-1.5">Subtitle</label>
+                <input 
+                  type="text" 
+                  value={subtitle} 
+                  onChange={(e) => setSubtitle(e.target.value)} 
+                  placeholder="e.g., Sourcing solutions" 
+                  className="w-full border border-neutral-200 px-4 py-2.5 rounded-md outline-none focus:border-amber-500 text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="text-sm font-medium text-neutral-700 block mb-1.5">Upload Media (Image/Video)</label>
+                <div className="border-2 border-dashed border-neutral-200 rounded-md p-4 text-center hover:bg-neutral-50 transition-colors">
+                  <input 
+                    id="file-upload"
+                    type="file" 
+                    accept="image/*,video/*" 
+                    onChange={(e) => setFile(e.target.files?.[0] || null)}
+                    className="w-full text-sm text-neutral-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-amber-50 file:text-amber-600 hover:file:bg-amber-100 cursor-pointer"
+                  />
+                </div>
+                {file && <p className="text-xs text-green-600 mt-2 font-medium">Selected: {file.name}</p>}
+              </div>
+
+              <button 
+                type="submit" 
+                disabled={submitting} 
+                className="w-full bg-neutral-900 text-white px-6 py-3 rounded-md text-sm font-medium hover:bg-amber-600 flex items-center justify-center gap-2 transition-colors disabled:opacity-70"
+              >
+                {submitting ? <Loader2 size={18} className="animate-spin" /> : <UploadCloud size={18}/>}
+                {submitting ? "Uploading..." : "Upload Media"}
               </button>
+            </form>
+          </div>
+        </div>
+
+        {/* Existing Banners List */}
+        <div className="lg:col-span-2">
+          <div className="bg-white p-6 rounded-lg shadow-sm border border-neutral-100 min-h-[500px]">
+            <h2 className="text-lg font-semibold mb-6 border-b border-neutral-100 pb-2">Existing Banners</h2>
+            
+            {loading ? (
+              <div className="flex justify-center py-20">
+                <Loader2 size={32} className="animate-spin text-amber-600" />
+              </div>
+            ) : banners.length === 0 ? (
+              <div className="text-center py-20 text-neutral-500">
+                <ImageIcon size={48} className="mx-auto mb-3 opacity-20" />
+                <p>No banners uploaded yet.</p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {banners.map((banner) => (
+                  <div key={banner._id} className="border border-neutral-200 rounded-lg overflow-hidden group relative shadow-sm hover:shadow-md transition-all bg-white">
+                    
+                    {/* Media Preview (Video naki Image) */}
+                    <div className="aspect-video w-full bg-neutral-100 relative">
+                      {banner.mediaType === 'video' ? (
+                        <video 
+                          src={banner.mediaUrl} 
+                          className="w-full h-full object-cover" 
+                          controls 
+                          muted 
+                        />
+                      ) : (
+                        <img 
+                          src={banner.mediaUrl || banner.imageUrl} 
+                          alt={banner.title} 
+                          className="w-full h-full object-cover" 
+                        />
+                      )}
+                      {/* Label for Media Type */}
+                      <div className="absolute top-2 right-2 bg-black/70 text-white text-[10px] px-2 py-1 rounded uppercase tracking-wider font-mono">
+                        {banner.mediaType || 'Image'}
+                      </div>
+                    </div>
+
+                    {/* Banner Text Content */}
+                    <div className="p-4">
+                      <h3 className="font-semibold text-neutral-800 line-clamp-1">{banner.title || "No Title"}</h3>
+                      <p className="text-xs text-neutral-500 line-clamp-1 mt-1">{banner.subtitle || "No Subtitle"}</p>
+                    </div>
+
+                    {/* Delete Button */}
+                    <button 
+                      onClick={() => handleDelete(banner._id)}
+                      className="absolute top-2 left-2 bg-red-500 hover:bg-red-600 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"
+                      title="Delete Banner"
+                    >
+                      <Trash2 size={16} />
+                    </button>
+
+                  </div>
+                ))}
+              </div>
             )}
           </div>
-          
-          <form onSubmit={handleSubmit} className="space-y-4 max-w-2xl">
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="block text-sm font-medium text-neutral-700 mb-1">Title</label>
-                <input
-                  type="text"
-                  required
-                  value={formData.title}
-                  onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-amber-600 focus:border-amber-600"
-                  placeholder="Global Reach, Local Expertise."
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-neutral-700 mb-1">Subtitle</label>
-                <input
-                  type="text"
-                  value={formData.subtitle}
-                  onChange={(e) => setFormData({ ...formData, subtitle: e.target.value })}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-amber-600 focus:border-amber-600"
-                  placeholder="Solution provider in apparel design..."
-                />
-              </div>
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-neutral-700 mb-1">Image URL</label>
-              <input
-                type="url"
-                required
-                value={formData.imageUrl}
-                onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-amber-600 focus:border-amber-600"
-                placeholder="https://images.unsplash.com/photo-..."
-              />
-            </div>
-            
-            <button
-              type="submit"
-              disabled={submitting}
-              className="flex items-center gap-2 bg-amber-600 text-white px-6 py-2 rounded-md hover:bg-amber-700 transition-colors disabled:opacity-50"
-            >
-              {submitting && <Loader2 size={16} className="animate-spin" />}
-              {editId ? "Update Banner" : "Save Banner"}
-            </button>
-          </form>
         </div>
-      )}
 
-      {/* Banner List Table */}
-      <div className="bg-white rounded-lg shadow-sm border border-neutral-100 overflow-hidden">
-        {loading ? (
-          <div className="p-8 flex justify-center text-neutral-400">
-            <Loader2 size={32} className="animate-spin" />
-          </div>
-        ) : banners.length === 0 ? (
-          <div className="p-8 text-center text-neutral-500">No banners found. Add your first banner!</div>
-        ) : (
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="bg-neutral-50 border-b border-neutral-200">
-                <th className="p-4 font-medium text-neutral-600">Image</th>
-                <th className="p-4 font-medium text-neutral-600">Title</th>
-                <th className="p-4 font-medium text-neutral-600">Status</th>
-                <th className="p-4 font-medium text-neutral-600 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {banners.map((banner) => (
-                <tr key={banner._id} className="border-b border-neutral-100 hover:bg-neutral-50">
-                  <td className="p-4">
-                    <img src={banner.imageUrl} alt={banner.title} className="w-24 h-12 object-cover rounded" />
-                  </td>
-                  <td className="p-4 font-medium text-neutral-800">{banner.title || "No Title"}</td>
-                  <td className="p-4">
-                    <span className="px-2 py-1 text-xs rounded-full bg-green-100 text-green-700 font-medium">
-                      Active
-                    </span>
-                  </td>
-                  <td className="p-4 flex justify-end gap-2">
-                    <button 
-                      onClick={() => handleEdit(banner)}
-                      className="p-2 text-blue-600 hover:bg-blue-50 rounded transition-colors"
-                    >
-                      <Edit size={18} />
-                    </button>
-                    <button 
-                      onClick={() => handleDelete(banner._id)} 
-                      className="p-2 text-red-600 hover:bg-red-50 rounded transition-colors"
-                    >
-                      <Trash2 size={18} />
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
       </div>
     </div>
   );
