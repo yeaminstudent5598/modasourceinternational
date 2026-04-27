@@ -1,249 +1,187 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Plus, Trash2, Edit, Loader2, X, Tags } from "lucide-react";
-
-interface Category {
-  _id: string;
-  name: string;
-  slug: string;
-  image?: string;
-}
+import { useState, useEffect, useRef } from "react";
+import { Loader2, Trash2, FolderPlus, Tag, Image as ImageIcon, Layers, UploadCloud } from "lucide-react";
 
 export default function CategoryAdminPage() {
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [isFormOpen, setIsFormOpen] = useState(false);
-  const [formData, setFormData] = useState({ name: "", slug: "", image: "" });
+  const [categories, setCategories] = useState<any[]>([]);
+  const [loading, setLoading]       = useState(true);
   const [submitting, setSubmitting] = useState(false);
-  const [editId, setEditId] = useState<string | null>(null);
 
-  // Fetch Categories
+  const [name,   setName]   = useState("");
+  const [slug,   setSlug]   = useState("");
+  const [parent, setParent] = useState("");
+  const [file,   setFile]   = useState<File | null>(null);
+  const [preview, setPreview] = useState<string>("");
+  const fileRef = useRef<HTMLInputElement>(null);
+
   const fetchCategories = async () => {
-    setLoading(true);
     try {
-      const res = await fetch("/api/v1/categories");
+      const res  = await fetch("/api/v1/categories");
       const data = await res.json();
-      if (data.success) {
-        setCategories(data.data);
-      }
-    } catch (error) {
-      console.error("Failed to fetch categories", error);
-    } finally {
-      setLoading(false);
-    }
+      if (data.success) setCategories(data.data);
+    } catch (e) { console.error(e); }
+    finally { setLoading(false); }
   };
 
-  useEffect(() => {
-    fetchCategories();
-  }, []);
+  useEffect(() => { fetchCategories(); }, []);
 
-  // Open form for Add
-  const handleAddNew = () => {
-    setEditId(null);
-    setFormData({ name: "", slug: "", image: "" });
-    setIsFormOpen(!isFormOpen);
-  };
+  const mainCategories = categories.filter(c => !c.parent);
 
-  // Open form for Edit
-  const handleEdit = (category: Category) => {
-    setEditId(category._id);
-    setFormData({
-      name: category.name || "",
-      slug: category.slug || "",
-      image: category.image || "",
-    });
-    setIsFormOpen(true);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  // Auto Generate Slug from Name
   const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const name = e.target.value;
-    const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)+/g, "");
-    setFormData({ ...formData, name, slug });
+    const val = e.target.value;
+    setName(val);
+    setSlug(val.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)+/g, ""));
   };
 
-  // Add or Update Category
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const f = e.target.files?.[0] || null;
+    setFile(f);
+    if (f) setPreview(URL.createObjectURL(f));
+    else   setPreview("");
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!file) return alert("Please select an image.");
     setSubmitting(true);
+
+    const formData = new FormData();
+    formData.append("name",   name);
+    formData.append("slug",   slug);
+    formData.append("file",   file);
+    if (parent) formData.append("parent", parent);
+
     try {
-      const url = editId ? `/api/v1/categories/${editId}` : "/api/v1/categories";
-      const method = editId ? "PUT" : "POST";
-
-      const res = await fetch(url, {
-        method,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-      const data = await res.json();
-
-      if (data.success) {
-        setIsFormOpen(false);
-        setEditId(null);
-        setFormData({ name: "", slug: "", image: "" });
-        fetchCategories(); // Refresh list
+      const res = await fetch("/api/v1/categories", { method: "POST", body: formData });
+      if (res.ok) {
+        setName(""); setSlug(""); setParent(""); setFile(null); setPreview("");
+        if (fileRef.current) fileRef.current.value = "";
+        fetchCategories();
       } else {
-        alert(data.message || "Something went wrong!");
+        const d = await res.json();
+        alert(d.message || "Failed to add category");
       }
-    } catch (error) {
-      console.error("Error saving category", error);
-    } finally {
-      setSubmitting(false);
-    }
+    } catch (e) { console.error(e); alert("Error"); }
+    finally { setSubmitting(false); }
   };
 
-  // Delete Category
   const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this category? All products under this category might be affected.")) return;
-    try {
-      const res = await fetch(`/api/v1/categories/${id}`, { method: "DELETE" });
-      const data = await res.json();
-      if (data.success) {
-        fetchCategories(); // Refresh list
-      } else {
-        alert(data.message || "Failed to delete");
-      }
-    } catch (error) {
-      console.error("Error deleting category", error);
-    }
+    if (!confirm("Delete this category?")) return;
+    await fetch(`/api/v1/categories/${id}`, { method: "DELETE" });
+    fetchCategories();
   };
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex justify-between items-center bg-white p-6 rounded-lg shadow-sm border border-neutral-100">
-        <div>
-          <h1 className="text-2xl font-semibold text-neutral-800 flex items-center gap-2">
-            <Tags size={24} className="text-amber-600" />
-            Manage Categories
-          </h1>
-          <p className="text-neutral-500 text-sm mt-1">Add, edit, or remove product categories (e.g., Menswear, Womenswear).</p>
-        </div>
-        <button
-          onClick={handleAddNew}
-          className="flex items-center gap-2 bg-neutral-900 text-white px-4 py-2 rounded-md hover:bg-amber-600 transition-colors"
-        >
-          {isFormOpen && !editId ? <X size={18} /> : <Plus size={18} />}
-          {isFormOpen && !editId ? "Cancel" : "Add New Category"}
-        </button>
+    <div className="max-w-5xl space-y-8 pb-12">
+      <div className="bg-white p-6 rounded-lg shadow-sm border border-neutral-100">
+        <h1 className="text-2xl font-semibold text-neutral-800 flex items-center gap-2">
+          <Layers className="text-amber-600" size={28} /> Manage Categories
+        </h1>
+        <p className="text-neutral-500 text-sm mt-1">Create main and sub-categories with cover images.</p>
       </div>
 
-      {/* Form (Add/Edit) */}
-      {isFormOpen && (
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-neutral-100 animate-in fade-in slide-in-from-top-4">
-          <div className="flex justify-between items-center mb-4">
-            <h2 className="text-lg font-medium text-neutral-800">
-              {editId ? "Edit Category" : "Create New Category"}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        {/* Form */}
+        <div className="lg:col-span-1">
+          <div className="bg-white p-6 rounded-lg shadow-sm border border-neutral-100 sticky top-24">
+            <h2 className="text-lg font-semibold mb-6 flex items-center gap-2 border-b pb-4">
+              <FolderPlus size={20} className="text-amber-600" /> Add New
             </h2>
-            {editId && (
-              <button onClick={handleAddNew} className="text-neutral-400 hover:text-neutral-800">
-                <X size={20} />
+            <form onSubmit={handleSubmit} className="space-y-5">
+
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium text-neutral-700 flex items-center gap-1.5"><Tag size={14}/> Category Name</label>
+                <input required type="text" value={name} onChange={handleNameChange}
+                  className="w-full border border-neutral-200 px-4 py-2.5 rounded-md outline-none focus:border-amber-500 text-sm" />
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium text-neutral-700">URL Slug</label>
+                <input required type="text" value={slug} onChange={e => setSlug(e.target.value)}
+                  className="w-full bg-neutral-50 border border-neutral-200 px-4 py-2.5 rounded-md text-sm font-mono text-neutral-500" />
+              </div>
+
+              {/* ✅ Image Upload */}
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium text-neutral-700 flex items-center gap-1.5"><ImageIcon size={14}/> Cover Image</label>
+                <div className="border-2 border-dashed border-neutral-200 rounded-md p-3 text-center hover:bg-neutral-50 transition-colors">
+                  <input ref={fileRef} id="cat-file" type="file" accept="image/*" onChange={handleFileChange}
+                    className="w-full text-sm text-neutral-500 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-amber-50 file:text-amber-600 hover:file:bg-amber-100 cursor-pointer" />
+                </div>
+                {preview && (
+                  <img src={preview} alt="preview" className="w-full h-32 object-cover rounded-md border border-neutral-100 mt-2" />
+                )}
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium text-neutral-700 flex items-center gap-1.5"><Layers size={14}/> Parent Category</label>
+                <select value={parent} onChange={e => setParent(e.target.value)}
+                  className="w-full border border-neutral-200 px-4 py-2.5 rounded-md text-sm cursor-pointer">
+                  <option value="">-- Main Category (No Parent) --</option>
+                  {mainCategories.map(c => (
+                    <option key={c._id} value={c._id}>Under: {c.name}</option>
+                  ))}
+                </select>
+              </div>
+
+              <button type="submit" disabled={submitting}
+                className="w-full bg-neutral-900 text-white px-6 py-3 rounded-md text-sm font-medium hover:bg-amber-600 flex items-center justify-center gap-2 transition-colors disabled:opacity-60">
+                {submitting ? <Loader2 size={16} className="animate-spin" /> : <UploadCloud size={16} />}
+                {submitting ? "Saving..." : "Save Category"}
               </button>
+            </form>
+          </div>
+        </div>
+
+        {/* List */}
+        <div className="lg:col-span-2">
+          <div className="bg-white p-6 rounded-lg shadow-sm border border-neutral-100">
+            <h2 className="text-lg font-semibold mb-6 border-b pb-4">Category Hierarchy</h2>
+            {loading ? (
+              <div className="flex justify-center py-12"><Loader2 className="animate-spin text-amber-600" /></div>
+            ) : mainCategories.length === 0 ? (
+              <div className="text-center py-12 text-neutral-400 text-sm border-2 border-dashed rounded-lg">No categories found.</div>
+            ) : (
+              <div className="space-y-4">
+                {mainCategories.map(main => (
+                  <div key={main._id} className="border border-neutral-200 rounded-lg overflow-hidden">
+                    <div className="flex justify-between items-center p-4 bg-neutral-50 border-b border-neutral-100">
+                      <div className="flex items-center gap-3">
+                        {main.image && (
+                          <img src={main.image} alt={main.name} className="w-12 h-12 object-cover rounded-md border border-neutral-100" />
+                        )}
+                        <div>
+                          <h3 className="font-semibold text-neutral-800">{main.name}</h3>
+                          <span className="text-xs font-mono text-neutral-500 bg-white px-2 py-0.5 rounded border mt-1 inline-block">/{main.slug}</span>
+                        </div>
+                      </div>
+                      <button onClick={() => handleDelete(main._id)} className="text-neutral-400 hover:text-red-500 p-2"><Trash2 size={18} /></button>
+                    </div>
+                    <div className="bg-white px-4 py-2">
+                      {categories.filter(c => String(c.parent?._id || c.parent) === String(main._id)).length === 0 ? (
+                        <p className="text-xs text-neutral-400 py-2 italic ml-4">No sub-categories</p>
+                      ) : (
+                        categories.filter(c => String(c.parent?._id || c.parent) === String(main._id)).map(sub => (
+                          <div key={sub._id} className="flex justify-between items-center py-3 border-b last:border-0 border-neutral-50 ml-6 relative before:content-[''] before:absolute before:-left-4 before:top-1/2 before:w-3 before:h-px before:bg-neutral-300">
+                            <div className="flex items-center gap-3">
+                              {sub.image && (
+                                <img src={sub.image} alt={sub.name} className="w-9 h-9 object-cover rounded border border-neutral-100" />
+                              )}
+                              <span className="text-sm font-medium text-neutral-700">{sub.name}</span>
+                              <span className="text-[10px] font-mono text-neutral-400 border px-1.5 rounded bg-neutral-50">/{sub.slug}</span>
+                            </div>
+                            <button onClick={() => handleDelete(sub._id)} className="text-neutral-400 hover:text-red-500 p-1.5"><Trash2 size={16} /></button>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
             )}
           </div>
-          
-          <form onSubmit={handleSubmit} className="space-y-4 max-w-2xl">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-sm font-medium text-neutral-700 mb-1">Category Name</label>
-                <input
-                  type="text"
-                  required
-                  value={formData.name}
-                  onChange={handleNameChange}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-amber-600 focus:border-amber-600"
-                  placeholder="e.g. Menswear"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-neutral-700 mb-1">URL Slug</label>
-                <input
-                  type="text"
-                  required
-                  value={formData.slug}
-                  onChange={(e) => setFormData({ ...formData, slug: e.target.value })}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:ring-amber-600 focus:border-amber-600"
-                  placeholder="e.g. menswear"
-                />
-                <p className="text-[11px] text-neutral-400 mt-1">This will be used in the URL: /products/menswear</p>
-              </div>
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-neutral-700 mb-1">Cover Image URL (Optional)</label>
-              <input
-                type="url"
-                value={formData.image}
-                onChange={(e) => setFormData({ ...formData, image: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-amber-600 focus:border-amber-600"
-                placeholder="https://images.unsplash.com/photo-..."
-              />
-            </div>
-            
-            <button
-              type="submit"
-              disabled={submitting}
-              className="flex items-center gap-2 bg-amber-600 text-white px-6 py-2 rounded-md hover:bg-amber-700 transition-colors disabled:opacity-50"
-            >
-              {submitting && <Loader2 size={16} className="animate-spin" />}
-              {editId ? "Update Category" : "Save Category"}
-            </button>
-          </form>
         </div>
-      )}
-
-      {/* Category List Table */}
-      <div className="bg-white rounded-lg shadow-sm border border-neutral-100 overflow-hidden">
-        {loading ? (
-          <div className="p-8 flex justify-center text-neutral-400">
-            <Loader2 size={32} className="animate-spin" />
-          </div>
-        ) : categories.length === 0 ? (
-          <div className="p-8 text-center text-neutral-500">No categories found. Create your first category!</div>
-        ) : (
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="bg-neutral-50 border-b border-neutral-200">
-                <th className="p-4 font-medium text-neutral-600 w-24">Image</th>
-                <th className="p-4 font-medium text-neutral-600">Name</th>
-                <th className="p-4 font-medium text-neutral-600">Slug</th>
-                <th className="p-4 font-medium text-neutral-600 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {categories.map((category) => (
-                <tr key={category._id} className="border-b border-neutral-100 hover:bg-neutral-50">
-                  <td className="p-4">
-                    {category.image ? (
-                      <img src={category.image} alt={category.name} className="w-12 h-12 object-cover rounded-md border border-gray-200" />
-                    ) : (
-                      <div className="w-12 h-12 bg-neutral-100 rounded-md flex items-center justify-center text-neutral-400 border border-gray-200">
-                        <Tags size={16} />
-                      </div>
-                    )}
-                  </td>
-                  <td className="p-4 font-medium text-neutral-800">{category.name}</td>
-                  <td className="p-4 text-neutral-500 font-mono text-sm">/{category.slug}</td>
-                  <td className="p-4 flex justify-end gap-2">
-                    <button 
-                      onClick={() => handleEdit(category)}
-                      className="p-2 text-blue-600 hover:bg-blue-50 rounded transition-colors"
-                    >
-                      <Edit size={18} />
-                    </button>
-                    <button 
-                      onClick={() => handleDelete(category._id)} 
-                      className="p-2 text-red-600 hover:bg-red-50 rounded transition-colors"
-                    >
-                      <Trash2 size={18} />
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
       </div>
     </div>
   );
