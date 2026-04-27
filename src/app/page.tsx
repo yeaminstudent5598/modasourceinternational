@@ -10,13 +10,12 @@ export default function HomePage() {
   const [activeAccordion, setActiveAccordion] = useState<number | null>(0);
 
   useEffect(() => {
-    // Admin theke banner fetch korchi
     const fetchBanners = async () => {
       try {
         const res = await fetch("/api/v1/banners");
         const data = await res.json();
         if (data.success && data.data.length > 0) {
-          setHeroBanner(data.data[0]); // Prothom banner ta dekhabe
+          setHeroBanner(data.data[0]);
         }
       } catch (error) {
         console.error("Error fetching banner", error);
@@ -34,32 +33,50 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="flex flex-col min-h-screen bg-white font-sans">
+    <div className="flex flex-col min-h-screen bg-white font-sans selection:bg-amber-100">
       <Navbar />
       
       <main className="flex-grow w-full">
-        {/* 1. Hero Image Section */}
-        <div className="w-full h-[50vh] md:h-[65vh] bg-neutral-200">
-          <img 
-            src={heroBanner?.imageUrl || "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&q=80"} 
-            alt="Hero" 
-            className="w-full h-full object-cover"
-          />
+
+        {/* 1. Hero Banner Section — Image বা Video দুটোই handle করবে */}
+        <div className="w-full h-[50vh] md:h-[65vh] bg-neutral-900">
+          {heroBanner?.mediaUrl && (
+            <>
+              {/* ✅ Video হলে video tag */}
+              {heroBanner.mediaType === "video" ? (
+                <video
+                  src={heroBanner.mediaUrl}
+                  className="w-full h-full object-cover"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                />
+              ) : (
+                /* ✅ Image হলে img tag */
+                <img
+                  src={heroBanner.mediaUrl}
+                  alt={heroBanner.title || "Hero Banner"}
+                  className="w-full h-full object-cover"
+                />
+              )}
+            </>
+          )}
         </div>
 
         {/* 2. Hero Text Section */}
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <h1 className="text-4xl md:text-[54px] text-neutral-800 mb-6 tracking-tight" style={{ fontFamily: "Georgia, serif" }}>
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <h1 className="text-5xl md:text-[64px] text-neutral-800 mb-6 tracking-tight leading-[1.1]" style={{ fontFamily: "Georgia, serif" }}>
             {heroBanner?.title || "Global Reach, Local Expertise."}
           </h1>
-          <p className="text-neutral-500 font-mono text-sm tracking-wide">
+          <p className="text-neutral-500 font-mono text-base md:text-lg tracking-wide">
             {heroBanner?.subtitle || "Solution provider in apparel design, sourcing, and manufacturing."}
           </p>
         </div>
 
         {/* 3. Services Accordion & Image Grid */}
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
             
             {/* Left: Accordion */}
             <div className="space-y-0">
@@ -68,15 +85,17 @@ export default function HomePage() {
                 <div key={index} className="border-b border-neutral-300">
                   <button 
                     onClick={() => setActiveAccordion(activeAccordion === index ? null : index)}
-                    className="w-full py-5 flex justify-between items-center text-left text-lg text-neutral-700 tracking-wide hover:text-neutral-900 transition-colors font-light"
-                    style={{ fontFamily: "monospace" }} // Matching the font style from image
+                    className="w-full py-6 flex justify-between items-center text-left text-xl text-neutral-800 tracking-wide hover:text-amber-600 transition-colors font-light"
+                    style={{ fontFamily: "monospace" }}
                   >
                     {item}
-                    {activeAccordion === index ? <ChevronUp size={20} className="text-neutral-400" /> : <ChevronDown size={20} className="text-neutral-400" />}
+                    {activeAccordion === index 
+                      ? <ChevronUp size={24} className="text-amber-600" /> 
+                      : <ChevronDown size={24} className="text-neutral-400" />
+                    }
                   </button>
-                  {/* Dropdown content if active */}
                   {activeAccordion === index && (
-                    <div className="pb-6 text-sm text-neutral-500 pr-8 leading-relaxed">
+                    <div className="pb-8 text-base text-neutral-500 pr-8 leading-relaxed font-mono">
                       Comprehensive {item.toLowerCase()} tailored to meet your brand's unique needs and global standards.
                     </div>
                   )}
@@ -85,56 +104,54 @@ export default function HomePage() {
             </div>
 
             {/* Right: Masonry Image Grid */}
-            <div className="grid grid-cols-2 gap-2">
-               <div className="space-y-2">
-                 <img src="https://images.unsplash.com/photo-1516826957135-700ede19c6ce?auto=format&fit=crop&q=80" alt="Img 1" className="w-full aspect-square object-cover" />
-                 <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=80" alt="Img 2" className="w-full aspect-[4/3] object-cover" />
-               </div>
-               <div className="space-y-2">
-                 <div className="grid grid-cols-2 gap-2">
-                   <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80" alt="Img 3" className="w-full aspect-square object-cover" />
-                   <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&q=80" alt="Img 4" className="w-full aspect-square object-cover" />
-                 </div>
-                 <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80" alt="Img 5" className="w-full aspect-square object-cover" />
-               </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-3">
+                <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=800&q=80" alt="Img 1" className="w-full aspect-square object-cover" />
+                <img src="https://images.unsplash.com/photo-1490578474895-699bc4e3f444?auto=format&fit=crop&w=800&q=80" alt="Img 2" className="w-full aspect-[4/3] object-cover" />
+              </div>
+              <div className="space-y-3">
+                <div className="grid grid-cols-2 gap-3">
+                  <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=80" alt="Img 3" className="w-full aspect-square object-cover" />
+                  <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80" alt="Img 4" className="w-full aspect-square object-cover" />
+                </div>
+                <img src="https://images.unsplash.com/photo-1506634572416-48cdfea53a5e?auto=format&fit=crop&w=800&q=80" alt="Img 5" className="w-full aspect-square object-cover" />
+              </div>
             </div>
           </div>
         </div>
 
         {/* 4. Video & Potential Section */}
         <div className="bg-[#fcfcfc] py-24 mt-12 border-t border-neutral-100">
-          <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
               
               {/* Left: Video Player Mockup */}
               <div className="relative aspect-video bg-neutral-900 group cursor-pointer w-full shadow-lg">
-                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80" alt="Video thumbnail" className="w-full h-full object-cover opacity-80" />
-                {/* Play Button */}
+                <img src="https://images.unsplash.com/photo-1607345366928-199ea26cfe3e?auto=format&fit=crop&w=1600&q=80" alt="Video thumbnail" className="w-full h-full object-cover opacity-80" />
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-16 h-16 rounded-full border border-white/50 bg-black/40 backdrop-blur-sm flex items-center justify-center group-hover:bg-amber-600 transition-colors">
-                    <Play className="text-white ml-1" size={24} fill="currentColor" />
+                  <div className="w-20 h-20 rounded-full border border-white/50 bg-black/40 backdrop-blur-sm flex items-center justify-center group-hover:bg-amber-600 transition-colors">
+                    <Play className="text-white ml-1" size={32} fill="currentColor" />
                   </div>
                 </div>
-                {/* Video Controls bar (Fake) */}
-                <div className="absolute bottom-0 w-full p-4 flex justify-between text-white text-xs font-mono bg-gradient-to-t from-black/80 to-transparent">
-                   <span>00:00 / 01:42</span>
-                   <div className="flex gap-4">
-                     <span>Volume</span>
-                     <span>Settings</span>
-                     <span>Fullscreen</span>
-                   </div>
+                <div className="absolute bottom-0 w-full p-6 flex justify-between text-white text-sm font-mono bg-gradient-to-t from-black/80 to-transparent">
+                  <span>00:00 / 01:42</span>
+                  <div className="flex gap-6">
+                    <span>Volume</span>
+                    <span>Settings</span>
+                    <span>Fullscreen</span>
+                  </div>
                 </div>
               </div>
 
               {/* Right: Text Content */}
               <div className="pr-12">
-                <h2 className="text-[50px] leading-[1.1] text-neutral-800 mb-6" style={{ fontFamily: "Georgia, serif" }}>
+                <h2 className="text-[56px] md:text-[64px] leading-[1.1] text-neutral-800 mb-8" style={{ fontFamily: "Georgia, serif" }}>
                   Unleashing<br/>your potential
                 </h2>
-                <p className="text-sm text-neutral-500 font-mono leading-relaxed mb-8">
+                <p className="text-base text-neutral-600 font-mono leading-relaxed mb-10">
                   Elevate your business with our unparalleled expertise and tailored solutions, designed to optimize your brand's success in a dynamic industry. From trend forecasting to global logistics, we're your trusted partner committed to driving innovation and growth in the world of fashion.
                 </p>
-                <button className="bg-neutral-600 hover:bg-neutral-800 text-white px-8 py-3 rounded-full text-sm font-medium transition-colors">
+                <button className="bg-neutral-800 hover:bg-amber-600 text-white px-10 py-4 rounded-full text-base font-bold tracking-wide transition-colors">
                   Learn More
                 </button>
               </div>
