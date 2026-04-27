@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Image as ImageIcon, Menu, Tags, Package, LogOut, FileText, Mail } from "lucide-react";
+import { LayoutDashboard, Image as ImageIcon, Menu, Tags, Package, LogOut, FileText, Mail, Briefcase } from "lucide-react";
 import { useAuthStore } from "@/store/authStore";
 import { useRouter } from "next/navigation";
 
@@ -12,9 +12,10 @@ const sidebarLinks = [
   { name: "Navbar", href: "/admin/navbar", icon: Menu },
   { name: "Categories", href: "/admin/categories", icon: Tags },
   { name: "Products", href: "/admin/products", icon: Package },
+  { name: "Partner Brands", href: "/admin/brands", icon: Briefcase },
   { name: "Page Content", href: "/admin/page-content", icon: FileText },
   { name: "Messages", href: "/admin/contact", icon: Mail },
-];
+]; 
 
 export default function AdminSidebar() {
   const pathname = usePathname();
