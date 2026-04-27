@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Phone, MapPin, Send, Loader2 } from "lucide-react";
+import { MapPin, Mail, Phone, Send, Loader2 } from "lucide-react";
 
 export default function ContactPage() {
   const [loading, setLoading] = useState(false);
@@ -39,117 +39,153 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="w-full bg-white font-sans">
-      {/* Header */}
-      <div className="bg-neutral-50 py-20 border-b border-neutral-100">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl text-neutral-800 tracking-tight" style={{ fontFamily: "Georgia, serif" }}>
-            Contact Us
-          </h1>
-          <p className="text-neutral-500 font-mono text-sm mt-4 tracking-wide">
-            Get in touch with our global team for sourcing and design solutions.
-          </p>
+    <div className="w-full bg-white font-sans selection:bg-amber-100">
+      
+      {/* Header Section (Simple and clean like Moda Source style) */}
+      <div className="pt-16 pb-12">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+           {/* You can add a subtle page title here if needed, but keeping it clean per screenshot */}
         </div>
       </div>
 
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
+      {/* Main Content Section */}
+      {/* 🔥 Alignment Fixed: max-w-[1500px] matches the Navbar exactly */}
+      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 pb-32">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
           
-          {/* Left Side: Contact Info */}
-          <div className="space-y-12">
-            <div>
-              <h2 className="text-2xl text-neutral-800 mb-8 font-light" style={{ fontFamily: "Georgia, serif" }}>
-                Our Offices
-              </h2>
-              <div className="space-y-8 font-mono text-sm text-neutral-600 leading-relaxed">
-                <div className="flex gap-4">
-                  <MapPin className="text-amber-600 flex-shrink-0" size={20} />
-                  <div>
-                    <span className="text-neutral-900 font-bold block mb-1">Bangladesh</span>
+          {/* LEFT SIDE: Contact Info & Map */}
+          <div className="flex flex-col pr-0 lg:pr-10">
+            <h2 className="text-3xl md:text-4xl font-medium text-neutral-800 mb-10" style={{ fontFamily: "Georgia, serif" }}>
+              Our Offices
+            </h2>
+            
+            <div className="space-y-10 mb-16">
+              {/* Location */}
+              <div className="flex items-start gap-4">
+                <MapPin className="text-amber-600 mt-1 flex-shrink-0" size={24} strokeWidth={1.5} />
+                <div>
+                  {/* 🔥 Text Size Increased per client request */}
+                  <h4 className="font-bold text-neutral-800 text-lg mb-1.5" style={{ fontFamily: "Georgia, serif" }}>Bangladesh</h4>
+                  <p className="text-neutral-600 text-base leading-relaxed" style={{ fontFamily: "Georgia, serif" }}>
                     Moda Source Ltd, 13th Floor, Autograph Tower, Banani, Dhaka.
-                  </div>
+                  </p>
                 </div>
-                <div className="flex gap-4">
-                  <Mail className="text-amber-600 flex-shrink-0" size={20} />
-                  <div>
-                    <span className="text-neutral-900 font-bold block mb-1">Email Us</span>
+              </div>
+
+              {/* Email */}
+              <div className="flex items-start gap-4">
+                <Mail className="text-amber-600 mt-1 flex-shrink-0" size={24} strokeWidth={1.5} />
+                <div>
+                  {/* 🔥 Text Size Increased */}
+                  <h4 className="font-bold text-neutral-800 text-lg mb-1.5" style={{ fontFamily: "Georgia, serif" }}>Email Us</h4>
+                  <p className="text-neutral-600 text-base" style={{ fontFamily: "Georgia, serif" }}>
                     hello@modasource.com
-                  </div>
+                  </p>
                 </div>
-                <div className="flex gap-4">
-                  <Phone className="text-amber-600 flex-shrink-0" size={20} />
-                  <div>
-                    <span className="text-neutral-900 font-bold block mb-1">Call Us</span>
+              </div>
+
+              {/* Phone */}
+              <div className="flex items-start gap-4">
+                <Phone className="text-amber-600 mt-1 flex-shrink-0" size={24} strokeWidth={1.5} />
+                <div>
+                  {/* 🔥 Text Size Increased */}
+                  <h4 className="font-bold text-neutral-800 text-lg mb-1.5" style={{ fontFamily: "Georgia, serif" }}>Call Us</h4>
+                  <p className="text-neutral-600 text-base" style={{ fontFamily: "Georgia, serif" }}>
                     +880 1234-567890
-                  </div>
+                  </p>
                 </div>
               </div>
             </div>
 
-            {/* Map Mockup or Image */}
-            <div className="aspect-video bg-neutral-100 rounded-sm overflow-hidden grayscale">
-               <img 
-                src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&q=80" 
-                alt="Location" 
-                className="w-full h-full object-cover opacity-60" 
-               />
+            {/* World Map Image (Screenshot exact styling) */}
+            <div className="w-full mt-auto rounded-sm overflow-hidden border border-neutral-100 shadow-sm">
+              <img 
+                // Clean grayscale world map texture
+                src="https://images.unsplash.com/photo-1589519160732-57fc498494f8?auto=format&fit=crop&w=1000&q=80" 
+                alt="Global Presence Map" 
+                className="w-full h-auto object-cover grayscale opacity-80 mix-blend-multiply hover:opacity-100 transition-opacity duration-500"
+              />
             </div>
           </div>
 
-          {/* Right Side: Contact Form */}
-          <div className="bg-neutral-50 p-8 md:p-12 rounded-sm border border-neutral-100">
-            <h2 className="text-2xl text-neutral-800 mb-8 font-light" style={{ fontFamily: "Georgia, serif" }}>
+          {/* RIGHT SIDE: Contact Form (Matching screenshot light grey box) */}
+          <div className="bg-[#fafafa] border border-neutral-100 p-8 md:p-12 lg:p-16 rounded-sm shadow-sm h-fit">
+            <h2 className="text-3xl md:text-4xl font-medium text-neutral-800 mb-10" style={{ fontFamily: "Georgia, serif" }}>
               Send a Message
             </h2>
+            
             <form onSubmit={handleSubmit} className="space-y-6">
+              
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <input
-                  type="text"
+                {/* Name Input */}
+                <input 
+                  type="text" 
+                  name="name"
                   required
-                  placeholder="Your Name"
                   value={formData.name}
                   onChange={(e) => setFormData({...formData, name: e.target.value})}
-                  className="w-full bg-white border border-neutral-200 px-4 py-3 outline-none focus:border-amber-500 font-mono text-sm"
+                  placeholder="Your Name" 
+                  className="w-full border border-neutral-200 bg-white px-5 py-4 text-base outline-none focus:border-amber-500 transition-colors shadow-sm"
+                  style={{ fontFamily: "Georgia, serif" }}
                 />
-                <input
-                  type="email"
+                {/* Email Input */}
+                <input 
+                  type="email" 
+                  name="email"
                   required
-                  placeholder="Email Address"
                   value={formData.email}
                   onChange={(e) => setFormData({...formData, email: e.target.value})}
-                  className="w-full bg-white border border-neutral-200 px-4 py-3 outline-none focus:border-amber-500 font-mono text-sm"
+                  placeholder="Email Address" 
+                  className="w-full border border-neutral-200 bg-white px-5 py-4 text-base outline-none focus:border-amber-500 transition-colors shadow-sm"
+                  style={{ fontFamily: "Georgia, serif" }}
                 />
               </div>
-              <input
-                type="text"
+
+              {/* Subject Input */}
+              <input 
+                type="text" 
+                name="subject"
                 required
-                placeholder="Subject"
                 value={formData.subject}
                 onChange={(e) => setFormData({...formData, subject: e.target.value})}
-                className="w-full bg-white border border-neutral-200 px-4 py-3 outline-none focus:border-amber-500 font-mono text-sm"
+                placeholder="Subject" 
+                className="w-full border border-neutral-200 bg-white px-5 py-4 text-base outline-none focus:border-amber-500 transition-colors shadow-sm"
+                style={{ fontFamily: "Georgia, serif" }}
               />
-              <textarea
+
+              {/* Message Input */}
+              <textarea 
+                name="message"
                 required
-                rows={6}
-                placeholder="How can we help you?"
                 value={formData.message}
                 onChange={(e) => setFormData({...formData, message: e.target.value})}
-                className="w-full bg-white border border-neutral-200 px-4 py-3 outline-none focus:border-amber-500 font-mono text-sm resize-none"
-              ></textarea>
-              
-              <button
-                type="submit"
+                placeholder="How can we help you?" 
+                rows={7}
+                className="w-full border border-neutral-200 bg-white px-5 py-4 text-base outline-none focus:border-amber-500 transition-colors resize-none shadow-sm"
+                style={{ fontFamily: "Georgia, serif" }}
+              />
+
+              {/* Submit Button (Dark, matching screenshot) */}
+              <button 
+                type="submit" 
                 disabled={loading}
-                className="w-full bg-neutral-800 text-white py-4 font-mono text-sm uppercase tracking-widest hover:bg-neutral-900 transition-colors flex items-center justify-center gap-2"
+                className="w-full bg-[#222222] hover:bg-amber-600 text-white font-medium px-6 py-5 flex items-center justify-center gap-3 transition-colors disabled:opacity-70 tracking-widest text-sm uppercase shadow-md"
               >
-                {loading ? <Loader2 className="animate-spin" size={18} /> : <Send size={16} />}
-                {loading ? "Sending..." : "Send Message"}
+                {loading ? (
+                  <Loader2 size={20} className="animate-spin" />
+                ) : (
+                  <>
+                    <Send size={18} />
+                    SEND MESSAGE
+                  </>
+                )}
               </button>
             </form>
           </div>
 
         </div>
       </div>
+
     </div>
   );
 }
