@@ -1,134 +1,139 @@
 "use client";
 
-import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 
 export default function ServicesPage() {
-  const serviceItems = [
+  // 1. 9 Capabilities Items - Exact text from client's PPTX
+  const capabilityItems = [
     { 
       id: 1, 
-      title: "Design / 3D Design", 
-      image: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=600&q=60",
-      description: "Transform concepts into reality with our cutting-edge 3D modeling and virtual prototyping services. We bring your vision to life before a single thread is cut."
+      title: "Concept & Design", 
+      image: "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&w=800&q=80",
+      bullets: ["Trend research & forecasting", "Seasonal concept development", "Design support & product direction"]
     },
     { 
       id: 2, 
-      title: "Product Development", 
-      image: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=600&q=60",
-      description: "From sketch to final sample, we engineer garments with precision, ensuring perfect fit, functionality, and cost-effectiveness for mass production."
+      title: "3D & Innovation", 
+      image: "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=800&q=80",
+      bullets: ["Trend research & forecasting", "Seasonal concept development", "Design support & product direction"]
     },
     { 
       id: 3, 
-      title: "Multi-country Sourcing", 
-      image: "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=600&q=60",
-      description: "Leverage our global network to source premium fabrics, trims, and manufacturing partners at competitive prices without compromising on quality."
+      title: "Fabric & Material Sourcing", 
+      image: "https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?auto=format&fit=crop&w=800&q=80",
+      bullets: ["Global fabric mill network", "Sustainable material sourcing", "Custom fabric development"]
     },
     { 
       id: 4, 
-      title: "Fabric Sustainability", 
-      image: "https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?auto=format&fit=crop&w=600&q=60",
-      description: "We prioritize eco-friendly materials and sustainable dyeing processes to reduce environmental impact and meet modern ESG standards."
+      title: "Product Development", 
+      image: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=800&q=80",
+      bullets: ["Sampling & prototyping", "Fit development & grading", "Technical pack execution"]
     },
     { 
       id: 5, 
-      title: "Quality Assurance", 
-      image: "",
-      description: "Rigorous multi-point inspections from raw material to final packed goods guarantee that every piece meets international quality standards."
+      title: "Technical Engineering", 
+      // 🔥 Image Fixed
+      image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80",
+      bullets: ["Construction optimization", "Performance enhancement", "Value engineering", "Tech Driven Solution"]
     }, 
     { 
       id: 6, 
-      title: "Compliance", 
-      image: "",
-      description: "We ensure all partner factories strictly adhere to global ethical, social, and safety regulations, protecting your brand's reputation."
+      title: "Production & Compliance Management", 
+      image: "https://images.unsplash.com/photo-1612423284934-2850a4ea6b0f?auto=format&fit=crop&w=800&q=80",
+      bullets: ["Vendor allocation & planning", "Capacity management", "Timeline execution", "Traceability & Compliance"]
     }, 
     { 
       id: 7, 
-      title: "Logistics", 
-      image: "https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=600&q=60",
-      description: "Seamless end-to-end supply chain management, handling customs and freight forwarding to ensure your products arrive on time, every time."
+      title: "Quality Assurance", 
+      image: "https://images.unsplash.com/photo-1584992236310-6edddc08acff?auto=format&fit=crop&w=800&q=80",
+      bullets: ["Inline & final inspection", "AQL-based quality control", "Inhouse Testing & Accreditation"]
     },
+    { 
+      id: 8, 
+      title: "Supply Chain & Logistics", 
+      image: "https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=800&q=80",
+      bullets: ["Diversified sourcing", "Shipping & delivery coordination", "End-to-end visibility"]
+    },
+    { 
+      id: 9, 
+      title: "Flexible Production Model", 
+      // 🔥 Image Fixed
+      image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80",
+      bullets: ["ZERO MOQ capability", "Scalable production", "Fast turnaround programs"]
+    }
   ];
 
-  const [expandedId, setExpandedId] = useState<number | null>(null);
-
-  const toggleExpand = (id: number) => {
-    setExpandedId(expandedId === id ? null : id);
-  };
+  // 2. Supply Chain Boxes - Exact text from client's PPTX
+  const supplyChainBoxes = [
+    { title: "Multi-Country Sourcing Network", text: "A diversified sourcing platform across Bangladesh, China, and key global hubs—ensuring competitive pricing, scalability, and risk mitigation." },
+    { title: "Vendor & Factory Network", text: "Strong partnerships with compliant and capable manufacturing units, enabling consistent quality and production efficiency." },
+    { title: "Material & Trim Sourcing", text: "Access to a wide range of fabrics and trims through established supplier networks—ensuring innovation, variety, and cost optimization." },
+    { title: "Production Planning & Execution", text: "Structured processes for capacity allocation, timeline management, and order tracking—ensuring on-time delivery and smooth execution." },
+    { title: "Quality & Compliance Integration", text: "End-to-end quality control embedded within the supply chain—aligned with global standards and customer requirements." },
+    { title: "Logistics & Delivery Management", text: "Efficient coordination of shipments and documentation, ensuring timely and reliable delivery across international markets." }
+  ];
 
   return (
-    <div className="w-full bg-white font-sans min-h-screen selection:bg-amber-100">
+    // 🔥 Font updated to Helvetica exactly as requested
+    <div className="w-full bg-white selection:bg-[#C89B3C] selection:text-white" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>
       
       {/* 1. Hero Section */}
       <div className="relative w-full h-[60vh] md:h-[75vh] bg-neutral-900 flex flex-col justify-center items-center overflow-hidden">
         <img 
           src="https://images.unsplash.com/photo-1616423640778-28d1b53229bd?auto=format&fit=crop&w=1600&q=70" 
           alt="Designing for the future" 
-          className="absolute inset-0 w-full h-full object-cover opacity-50 mix-blend-overlay"
+          className="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-overlay"
         />
-        <div className="relative z-10 text-center px-4 mt-12">
-          {/* 🔥 Font size bumped to 80px on large screens */}
+        <div className="relative z-10 text-center px-4 mt-12 max-w-5xl mx-auto">
           <h1 className="text-5xl md:text-7xl lg:text-[80px] font-bold text-white tracking-tight mb-6 drop-shadow-md">
             Designing for the future
           </h1>
-          {/* 🔥 Tracking and text size adjusted */}
-          <p className="text-white text-sm md:text-lg font-mono tracking-[0.25em] uppercase opacity-90">
+          <p className="text-[#C89B3C] text-sm md:text-lg tracking-[0.25em] uppercase font-bold mb-8">
             Bolder, brighter, together.
           </p>
         </div>
       </div>
 
-      {/* 2. Services Grid Section */}
-      {/* 🔥 Alignment Fixed: max-w-[1500px] matching Navbar */}
+      {/* Intro Text below Hero */}
+      <div className="bg-[#fafafa] py-16 border-b border-neutral-100">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-2xl md:text-4xl font-bold text-neutral-900 mb-4 tracking-tight">
+            Integrated Apparel Sourcing. Engineered for Performance.
+          </h2>
+          <p className="text-neutral-600 text-lg max-w-3xl mx-auto leading-relaxed">
+            Delivering end-to-end solutions—from concept to delivery—through innovation, flexibility, and a globally integrated supply chain.
+          </p>
+        </div>
+      </div>
+
+      {/* 2. Capabilities Grid Section (9 Cards) */}
       <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
-          {serviceItems.map((item) => (
-            <div key={item.id} className="flex flex-col group">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+          {capabilityItems.map((item) => (
+            <div key={item.id} className="flex flex-col group border border-neutral-100 rounded-sm shadow-sm hover:shadow-xl transition-all duration-500 bg-white overflow-hidden hover:-translate-y-1">
               
-              <div className="w-full aspect-[2/1] mb-6 overflow-hidden bg-white shadow-sm border border-neutral-100 rounded-sm">
-                {item.image ? (
-                  <img 
-                    src={item.image} 
-                    alt={item.title}
-                    className="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
-                  />
-                ) : (
-                  <div className="w-full h-full bg-neutral-50 flex items-center justify-center text-neutral-300 font-mono text-xs uppercase tracking-widest">
-                    Moda Source
-                  </div>
-                )}
+              {/* Dynamic Image with Hover Zoom Effect */}
+              <div className="w-full aspect-[16/9] bg-neutral-100 relative overflow-hidden">
+                <img 
+                  src={item.image} 
+                  alt={item.title} 
+                  className="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700"
+                />
               </div>
 
-              <div 
-                className="border-b border-neutral-300 pb-5 cursor-pointer select-none"
-                onClick={() => toggleExpand(item.id)}
-              >
-                <div className="flex items-center justify-between group-hover:text-amber-600 transition-colors">
-                  {/* 🔥 Font bumped to text-xl/text-2xl for better visibility */}
-                  <h3 className="text-xl md:text-2xl text-neutral-800 font-medium flex items-center gap-3 group-hover:text-amber-600 transition-colors">
-                    <ChevronDown 
-                      size={22} 
-                      className={`text-neutral-400 group-hover:text-amber-600 transition-transform duration-300 ${
-                        expandedId === item.id ? "rotate-180 text-amber-600" : ""
-                      }`} 
-                    />
-                    {item.title}
-                  </h3>
-                </div>
-                
-                <div 
-                  className={`grid transition-all duration-300 ease-in-out ${
-                    expandedId === item.id 
-                      ? "grid-rows-[1fr] opacity-100 mt-5" 
-                      : "grid-rows-[0fr] opacity-0 mt-0"
-                  }`}
-                >
-                  <div className="overflow-hidden">
-                    {/* 🔥 Font bumped to text-base */}
-                    <p className="text-base text-neutral-500 font-mono leading-relaxed pr-4">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
+              {/* Card Content */}
+              <div className="p-8 flex-1 flex flex-col">
+                <h3 className="text-2xl text-neutral-900 font-bold mb-6 group-hover:text-[#C89B3C] transition-colors">
+                  {item.title}
+                </h3>
+                <ul className="space-y-4 flex-1">
+                  {item.bullets.map((bullet, idx) => (
+                    <li key={idx} className="flex items-start gap-3 text-neutral-600 text-base leading-relaxed">
+                      <CheckCircle2 size={20} className="text-[#C89B3C] shrink-0 mt-0.5 opacity-80" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
               
             </div>
@@ -136,38 +141,51 @@ export default function ServicesPage() {
         </div>
       </div>
 
-      {/* 3. Quote Section */}
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pb-32">
-        <div className="flex flex-col md:flex-row items-center justify-center relative">
+      {/* 3. Supply Chain Section (Animated slightly on hover as requested) */}
+      <div className="bg-[#111] text-white py-24 md:py-32">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="bg-[#e9ebf0] p-12 md:p-20 rounded-2xl w-full md:w-3/5 relative z-0 md:mr-[-8%] mb-8 md:mb-0 shadow-sm">
-            <p className="text-neutral-500 font-mono text-sm uppercase tracking-widest mb-6 text-center md:text-left font-bold">
-              Quote Source
+          <div className="text-center max-w-4xl mx-auto mb-20">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white tracking-tight">Supply Chain</h2>
+            <p className="text-lg md:text-xl text-neutral-400 leading-relaxed">
+              A fully integrated and agile supply chain designed to deliver speed, flexibility, and reliability across global markets.
             </p>
-            {/* 🔥 Font Size increased */}
-            <h2 className="text-4xl md:text-5xl lg:text-6xl text-neutral-700 font-medium leading-tight text-center md:text-left tracking-tight" style={{ fontFamily: "Georgia, serif" }}>
-              “Moda Source always deliver above and beyond”
-            </h2>
           </div>
 
-          <div className="w-full md:w-[45%] relative z-10 rounded-2xl overflow-hidden aspect-[4/3] md:aspect-auto md:h-[450px] shadow-2xl">
-            <div className="absolute inset-0 bg-[#7a1ba6] mix-blend-multiply opacity-90 z-10"></div> 
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {supplyChainBoxes.map((box, idx) => (
+              <div 
+                key={idx} 
+                className="bg-[#1a1a1a] border border-neutral-800 p-10 rounded-sm hover:border-[#C89B3C] hover:-translate-y-2 transition-all duration-500 group"
+              >
+                <h4 className="text-xl font-bold mb-4 text-white group-hover:text-[#C89B3C] transition-colors">
+                  {box.title}
+                </h4>
+                <p className="text-neutral-400 leading-relaxed text-base">
+                  {box.text}
+                </p>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </div>
+
+      {/* 4. Animated Quote Section */}
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-32 overflow-hidden">
+        <div className="flex justify-center relative group">
+          
+          <div className="bg-neutral-50 border border-neutral-100 p-12 md:p-20 rounded-sm w-full md:w-4/5 relative z-10 shadow-lg group-hover:shadow-2xl group-hover:scale-[1.02] transition-all duration-700 text-center">
             
-            <img 
-              src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80" 
-              className="absolute inset-0 w-full h-full object-cover grayscale" 
-              alt="Lifestyle Team Member" 
-            />
-            
-            <div className="absolute inset-0 z-20 p-10 md:p-14 flex flex-col justify-center items-center text-center">
-               <p className="text-white/80 font-mono text-sm uppercase tracking-widest mb-6 font-bold">
-                 Lifestyle Team
-               </p>
-               {/* 🔥 Font Size increased */}
-               <h2 className="text-3xl md:text-4xl text-white font-medium leading-snug drop-shadow-lg tracking-tight" style={{ fontFamily: "Georgia, serif" }}>
-                 “We trust Moda Source because they’re trustworthy”
-               </h2>
+            <div className="absolute -top-6 left-1/2 -translate-x-1/2 text-8xl text-[#C89B3C] opacity-20 font-serif leading-none">
+              "
             </div>
+            
+            <h2 className="text-3xl md:text-4xl lg:text-5xl text-neutral-800 font-bold leading-tight tracking-tight relative z-10">
+              An agile and transparent supply chain—built to support speed, scale, and long-term growth.
+            </h2>
+            
+            <div className="mt-8 w-24 h-1 bg-[#C89B3C] mx-auto group-hover:w-40 transition-all duration-700"></div>
           </div>
 
         </div>
