@@ -33,16 +33,16 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="flex flex-col min-h-screen bg-white font-sans selection:bg-amber-100">
+    // 🔥 Font updated to Helvetica for the entire page
+    <div className="flex flex-col min-h-screen bg-white selection:bg-[#C89B3C] selection:text-white" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>
       <Navbar />
       
       <main className="flex-grow w-full">
 
-        {/* 1. Hero Banner Section — Image বা Video দুটোই handle করবে */}
-        <div className="w-full h-[50vh] md:h-[65vh] bg-neutral-900">
+        {/* 1. Hero Banner Section */}
+        <div className="w-full h-[60vh] md:h-[75vh] bg-neutral-900 relative">
           {heroBanner?.mediaUrl && (
             <>
-              {/* ✅ Video হলে video tag */}
               {heroBanner.mediaType === "video" ? (
                 <video
                   src={heroBanner.mediaUrl}
@@ -53,7 +53,6 @@ export default function HomePage() {
                   playsInline
                 />
               ) : (
-                /* ✅ Image হলে img tag */
                 <img
                   src={heroBanner.mediaUrl}
                   alt={heroBanner.title || "Hero Banner"}
@@ -62,19 +61,23 @@ export default function HomePage() {
               )}
             </>
           )}
+          {/* Subtle overlay for text readability */}
+          <div className="absolute inset-0 bg-black/20"></div>
         </div>
 
         {/* 2. Hero Text Section */}
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <h1 className="text-5xl md:text-[64px] text-neutral-800 mb-6 tracking-tight leading-[1.1]" style={{ fontFamily: "Georgia, serif" }}>
-            {heroBanner?.title || "Global Reach, Local Expertise."}
+          {/* 🔥 New Headline */}
+          <h1 className="text-[40px] md:text-[56px] lg:text-[72px] font-bold text-neutral-900 mb-4 tracking-tight leading-[1.1]">
+            Globally Connected,<br/>Locally Experienced
           </h1>
-          <p className="text-neutral-500 font-mono text-base md:text-lg tracking-wide">
-            {heroBanner?.subtitle || "Solution provider in apparel design, sourcing, and manufacturing."}
+          {/* 🔥 New Subtitle */}
+          <p className="text-neutral-500 text-lg md:text-xl tracking-wide max-w-3xl">
+            End-to-end solutions for apparel design and manufacturing.
           </p>
         </div>
 
-        {/* 3. Services Accordion & Image Grid */}
+        {/* 3. Services Accordion & Image Grid (Kept as is per instructions) */}
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
             
@@ -85,17 +88,16 @@ export default function HomePage() {
                 <div key={index} className="border-b border-neutral-300">
                   <button 
                     onClick={() => setActiveAccordion(activeAccordion === index ? null : index)}
-                    className="w-full py-6 flex justify-between items-center text-left text-xl text-neutral-800 tracking-wide hover:text-amber-600 transition-colors font-light"
-                    style={{ fontFamily: "monospace" }}
+                    className="w-full py-6 flex justify-between items-center text-left text-xl lg:text-2xl text-neutral-800 tracking-wide hover:text-[#C89B3C] transition-colors font-medium"
                   >
                     {item}
                     {activeAccordion === index 
-                      ? <ChevronUp size={24} className="text-amber-600" /> 
+                      ? <ChevronUp size={24} className="text-[#C89B3C]" /> 
                       : <ChevronDown size={24} className="text-neutral-400" />
                     }
                   </button>
                   {activeAccordion === index && (
-                    <div className="pb-8 text-base text-neutral-500 pr-8 leading-relaxed font-mono">
+                    <div className="pb-8 text-base text-neutral-500 pr-8 leading-relaxed">
                       Comprehensive {item.toLowerCase()} tailored to meet your brand's unique needs and global standards.
                     </div>
                   )}
@@ -129,7 +131,7 @@ export default function HomePage() {
               <div className="relative aspect-video bg-neutral-900 group cursor-pointer w-full shadow-lg">
                 <img src="https://images.unsplash.com/photo-1607345366928-199ea26cfe3e?auto=format&fit=crop&w=1600&q=80" alt="Video thumbnail" className="w-full h-full object-cover opacity-80" />
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-20 h-20 rounded-full border border-white/50 bg-black/40 backdrop-blur-sm flex items-center justify-center group-hover:bg-amber-600 transition-colors">
+                  <div className="w-20 h-20 rounded-full border border-white/50 bg-black/40 backdrop-blur-sm flex items-center justify-center group-hover:bg-[#C89B3C] transition-colors">
                     <Play className="text-white ml-1" size={32} fill="currentColor" />
                   </div>
                 </div>
@@ -145,13 +147,14 @@ export default function HomePage() {
 
               {/* Right: Text Content */}
               <div className="pr-12">
-                <h2 className="text-[56px] md:text-[64px] leading-[1.1] text-neutral-800 mb-8" style={{ fontFamily: "Georgia, serif" }}>
-                  Unleashing<br/>your potential
+                {/* 🔥 New Content added per instructions */}
+                <h2 className="text-[40px] md:text-[56px] leading-[1.1] font-bold text-neutral-900 mb-6 tracking-tight">
+                  Integrated Apparel Sourcing. Engineered for Performance.
                 </h2>
-                <p className="text-base text-neutral-600 font-mono leading-relaxed mb-10">
-                  Elevate your business with our unparalleled expertise and tailored solutions, designed to optimize your brand's success in a dynamic industry. From trend forecasting to global logistics, we're your trusted partner committed to driving innovation and growth in the world of fashion.
+                <p className="text-lg text-neutral-600 leading-relaxed mb-10">
+                  Delivering end-to-end solutions—from concept to delivery—through innovation, flexibility, and a globally integrated supply chain.
                 </p>
-                <button className="bg-neutral-800 hover:bg-amber-600 text-white px-10 py-4 rounded-full text-base font-bold tracking-wide transition-colors">
+                <button className="bg-neutral-900 hover:bg-[#C89B3C] text-white px-10 py-4 rounded-full text-sm uppercase tracking-widest font-bold transition-colors">
                   Learn More
                 </button>
               </div>
