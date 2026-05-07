@@ -57,11 +57,13 @@ export default function Navbar() {
       <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-24">
           
-          {/* 1. Logo (Left Aligned) */}
-          <Link href="/" className="flex-shrink-0 w-48 flex items-center">
-            <span className="text-3xl font-light tracking-widest text-neutral-800">
-              MODA<span className="font-semibold text-neutral-900">SOURCE</span>
-            </span>
+          {/* 1. Logo (Left Aligned) - 🔥 Updated to use your local image */}
+          <Link href="/" className="flex-shrink-0 flex items-center">
+            <img 
+              src="/modsourcelogo.png" 
+              alt="Moda Source Logo" 
+              className="h-10 md:h-14 w-auto object-contain" 
+            />
           </Link>
 
           {/* 2. Desktop Menu (Center Aligned) */}
