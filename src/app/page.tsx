@@ -77,7 +77,7 @@ export default function HomePage() {
           </p>
         </div>
 
-        {/* 3. Services Accordion & Image Grid (Kept as is per instructions) */}
+        {/* 3. Services Accordion & Image Grid */}
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
             
@@ -105,18 +105,18 @@ export default function HomePage() {
               ))}
             </div>
 
-            {/* Right: Masonry Image Grid */}
+            {/* Right: Masonry Image Grid (🔥 ALL LINKS FIXED) */}
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-3">
-                <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=800&q=80" alt="Img 1" className="w-full aspect-square object-cover" />
-                <img src="https://images.unsplash.com/photo-1490578474895-699bc4e3f444?auto=format&fit=crop&w=800&q=80" alt="Img 2" className="w-full aspect-[4/3] object-cover" />
+                <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=800&q=80" alt="Tailor / Design" className="w-full aspect-square object-cover" />
+                <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=800&q=80" alt="Clothing Rack" className="w-full aspect-[4/3] object-cover" />
               </div>
               <div className="space-y-3">
                 <div className="grid grid-cols-2 gap-3">
-                  <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=80" alt="Img 3" className="w-full aspect-square object-cover" />
-                  <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80" alt="Img 4" className="w-full aspect-square object-cover" />
+                  <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=80" alt="Folded Shirts" className="w-full aspect-square object-cover" />
+                  <img src="https://images.unsplash.com/photo-1593030103066-0093718efeb9?auto=format&fit=crop&w=600&q=80" alt="Suit Tailoring" className="w-full aspect-square object-cover" />
                 </div>
-                <img src="https://images.unsplash.com/photo-1506634572416-48cdfea53a5e?auto=format&fit=crop&w=800&q=80" alt="Img 5" className="w-full aspect-square object-cover" />
+                <img src="https://images.unsplash.com/photo-1612423284934-2850a4ea6b0f?auto=format&fit=crop&w=800&q=80" alt="Apparel Manufacturing" className="w-full aspect-square object-cover" />
               </div>
             </div>
           </div>
@@ -147,7 +147,6 @@ export default function HomePage() {
 
               {/* Right: Text Content */}
               <div className="pr-12">
-                {/* 🔥 New Content added per instructions */}
                 <h2 className="text-[40px] md:text-[56px] leading-[1.1] font-bold text-neutral-900 mb-6 tracking-tight">
                   Integrated Apparel Sourcing. Engineered for Performance.
                 </h2>
