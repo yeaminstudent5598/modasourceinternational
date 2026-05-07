@@ -32,6 +32,12 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
+  // 🔥 Ekhane Browser Tab er Icon (Favicon) add kora hoyeche
+  icons: {
+    icon: "/modsourcelogo.png",
+    shortcut: "/modsourcelogo.png",
+    apple: "/modsourcelogo.png",
+  },
   // Social Media Share Settings (OpenGraph)
   openGraph: {
     title: "Moda Source | Global Apparel Sourcing & Design",
@@ -61,10 +67,10 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} antialiased`}
     >
-      {/* bg-white text-neutral-900: Default theme ensure kore
-        selection:bg-amber-100: Text select korle shundor amber color hobe
+      {/* bg-white text-neutral-900: Default theme
+        🔥 selection color updated to match golden theme (#C89B3C)
       */}
-      <body className="min-h-full flex flex-col bg-white text-neutral-900 selection:bg-amber-100 selection:text-amber-900">
+      <body className="min-h-full flex flex-col bg-white text-neutral-900 selection:bg-[#C89B3C] selection:text-white">
         {children}
       </body>
     </html>
