@@ -2,27 +2,26 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
-// Premium business font for clean readability
 const inter = Inter({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-inter",
 });
 
-// Professional SEO Metadata for Moda Source
 export const metadata: Metadata = {
   title: {
     template: "%s | Moda Source",
-    default: "Moda Source | Global Apparel Sourcing & Design", // Default title
+    default: "Moda Source | Global Apparel Sourcing & Design",
   },
-  description: "One stop destination for apparel needs. A premier sourcing solutions provider celebrated for innovation in fabrics, sustainability, and design.",
+  description:
+    "One stop destination for apparel needs. A premier sourcing solutions provider celebrated for innovation in fabrics, sustainability, and design.",
   keywords: [
-    "Apparel Sourcing", 
-    "Fashion Manufacturing", 
-    "3D Fashion Design", 
-    "Garment Production", 
+    "Apparel Sourcing",
+    "Fashion Manufacturing",
+    "3D Fashion Design",
+    "Garment Production",
     "Sustainable Fabrics",
-    "Global Sourcing"
+    "Global Sourcing",
   ],
   authors: [{ name: "Moda Source" }],
   creator: "Moda Source",
@@ -32,21 +31,33 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  // 🔥 Ekhane Browser Tab er Icon (Favicon) add kora hoyeche
+
   icons: {
-    icon: "/modsourcelogo.png",
-    shortcut: "/modsourcelogo.png",
-    apple: "/modsourcelogo.png",
+    icon: [
+      { url: "/favicon/favicon.ico", sizes: "any" },
+      { url: "/favicon/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon/favicon-96x96.png", type: "image/png", sizes: "96x96" },
+    ],
+    apple: [
+      { url: "/favicon/apple-touch-icon.png" },
+    ],
+    other: [
+      {
+        rel: "manifest",
+        url: "/favicon/site.webmanifest",
+      },
+    ],
   },
-  // Social Media Share Settings (OpenGraph)
+
   openGraph: {
     title: "Moda Source | Global Apparel Sourcing & Design",
-    description: "Your one-stop destination for apparel needs. Bolder, brighter, together.",
-    url: "https://modasource.com", // Porobortite apnar ashol domain diben
+    description:
+      "Your one-stop destination for apparel needs. Bolder, brighter, together.",
+    url: "https://modasource.com",
     siteName: "Moda Source",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1612423284934-2850a4ea6b0f?auto=format&fit=crop&w=1200&q=80", // Share korle ei chobi dekha jabe
+        url: "https://images.unsplash.com/photo-1612423284934-2850a4ea6b0f?auto=format&fit=crop&w=1200&q=80",
         width: 1200,
         height: 630,
         alt: "Moda Source Global Sourcing",
@@ -63,13 +74,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} antialiased`}
-    >
-      {/* bg-white text-neutral-900: Default theme
-        🔥 selection color updated to match golden theme (#C89B3C)
-      */}
+    <html lang="en" className={`${inter.variable} antialiased`}>
       <body className="min-h-full flex flex-col bg-white text-neutral-900 selection:bg-[#C89B3C] selection:text-white">
         {children}
       </body>
