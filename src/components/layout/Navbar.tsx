@@ -14,18 +14,18 @@ export default function Navbar() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [activeMainIndex, setActiveMainIndex] = useState<number | null>(null);
 
-  // Exact Menu Order (Static to ensure perfect placement)
+  // 🔥 Menu Items Updated based on Client Feedback
   const navLinks = [
     { label: "About Us", href: "/about" },
-    { label: "Our Services", href: "/services" },
+    { label: "Our Capabilities", href: "/services" }, // Changed from "Our Services"
     // Products dropdown goes here automatically in the render
     { label: "Why Us", href: "/why-us" },
-    { label: "ESG", href: "/esg" },
+    { label: "Quality & ESG", href: "/esg" }, // Changed from "ESG"
     { label: "Contact Us", href: "/contact" }
   ];
 
   useEffect(() => {
-    // Shudhu products er dropdown data ta dynamic asbe
+    // Dynamic products fetching
     const fetchCategories = async () => {
       try {
         const catRes = await fetch("/api/v1/categories");
@@ -52,24 +52,31 @@ export default function Navbar() {
   }, []);
 
   return (
-    <nav className="bg-white border-b border-gray-100 sticky top-0 z-50">
+    // 🔥 Helvetica Font applied to the entire Navbar container
+    <nav className="bg-white border-b border-gray-100 sticky top-0 z-50 shadow-sm" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>
       <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-24">
           
           {/* 1. Logo (Left Aligned) */}
           <Link href="/" className="flex-shrink-0 w-48 flex items-center">
-            <span className="text-3xl font-light tracking-widest text-neutral-800 font-sans">
+            <span className="text-3xl font-light tracking-widest text-neutral-800">
               MODA<span className="font-semibold text-neutral-900">SOURCE</span>
             </span>
           </Link>
 
           {/* 2. Desktop Menu (Center Aligned) */}
-          {/* 🔥 Font size bumped and tracking adjusted for better readability 🔥 */}
-          <div className="hidden md:flex flex-1 justify-center items-center space-x-6 lg:space-x-10 h-full font-mono">
+          <div className="hidden md:flex flex-1 justify-center items-center space-x-6 lg:space-x-10 h-full">
             
             {/* Link 1 & 2 */}
-            <Link href={navLinks[0].href} className="text-[14px] tracking-[0.1em] font-medium text-neutral-500 hover:text-neutral-900 uppercase transition-colors">{navLinks[0].label}</Link>
-            <Link href={navLinks[1].href} className="text-[14px] tracking-[0.1em] font-medium text-neutral-500 hover:text-neutral-900 uppercase transition-colors">{navLinks[1].label}</Link>
+            <Link href={navLinks[0].href} className="group relative text-[13px] lg:text-[14px] tracking-[0.1em] font-medium text-neutral-700 uppercase hover:text-[#C89B3C] transition-colors py-2">
+              {navLinks[0].label}
+              <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#C89B3C] scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
+            </Link>
+            
+            <Link href={navLinks[1].href} className="group relative text-[13px] lg:text-[14px] tracking-[0.1em] font-medium text-neutral-700 uppercase hover:text-[#C89B3C] transition-colors py-2">
+              {navLinks[1].label}
+              <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#C89B3C] scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
+            </Link>
 
             {/* Dynamic Products Nested Menu (Middle) */}
             {productMenu && (
@@ -77,26 +84,26 @@ export default function Navbar() {
                 className="relative h-full flex items-center group cursor-pointer"
                 onMouseLeave={() => setActiveMainIndex(null)}
               >
-                <div className="flex items-center gap-1.5 text-[14px] tracking-[0.1em] font-medium text-neutral-500 group-hover:text-neutral-900 uppercase transition-colors">
-                  <PackageSearch size={18} className="text-amber-600" />
+                <div className="group/dropdown relative flex items-center gap-1.5 text-[13px] lg:text-[14px] tracking-[0.1em] font-medium text-neutral-700 uppercase hover:text-[#C89B3C] transition-colors py-2">
+                  <PackageSearch size={18} className="text-[#C89B3C]" />
                   {productMenu.label}
                   <ChevronDown size={16} className="mt-0.5 text-neutral-400 group-hover:rotate-180 transition-transform" />
+                  <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#C89B3C] scale-x-0 group-hover/dropdown:scale-x-100 transition-transform origin-left duration-300"></span>
                 </div>
 
-                {/* Dropdowns */}
-                <div className="absolute top-[calc(100%-1px)] left-1/2 -translate-x-1/2 w-[280px] bg-white shadow-xl border border-gray-100 py-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                {/* Dropdowns - Clean white with subtle shadow */}
+                <div className="absolute top-[calc(100%-1px)] left-1/2 -translate-x-1/2 w-[280px] bg-white shadow-md border border-gray-100 py-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
                   {productMenu.mainCategories.map((main: any, idx: number) => (
                     <div key={main._id} className="relative group/sub" onMouseEnter={() => setActiveMainIndex(idx)}>
-                      {/* 🔥 Dropdown Font Size Increased to 13px */}
-                      <Link href={`/products/${main.slug}`} className="flex justify-between items-center px-6 py-3.5 text-[13px] tracking-widest text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50 uppercase">
+                      <Link href={`/products/${main.slug}`} className="flex justify-between items-center px-6 py-3.5 text-[13px] tracking-widest text-neutral-600 hover:text-[#C89B3C] hover:bg-neutral-50 uppercase transition-colors">
                         {main.name}
                         {main.subCategories.length > 0 && <ChevronRight size={16} />}
                       </Link>
 
                       {main.subCategories.length > 0 && activeMainIndex === idx && (
-                        <div className="absolute top-0 left-full w-[260px] bg-white shadow-2xl border border-gray-100 py-3 animate-in fade-in slide-in-from-left-2">
+                        <div className="absolute top-0 left-full w-[260px] bg-white shadow-md border border-gray-100 py-3 animate-in fade-in slide-in-from-left-2">
                           {main.subCategories.map((sub: any) => (
-                            <Link key={sub._id} href={`/products/${sub.slug}`} className="block px-6 py-3.5 text-[13px] tracking-widest text-neutral-500 hover:text-amber-600 hover:bg-neutral-50 uppercase">
+                            <Link key={sub._id} href={`/products/${sub.slug}`} className="block px-6 py-3.5 text-[13px] tracking-widest text-neutral-500 hover:text-[#C89B3C] hover:bg-neutral-50 uppercase transition-colors">
                               {sub.label || sub.name}
                             </Link>
                           ))}
@@ -108,22 +115,34 @@ export default function Navbar() {
               </div>
             )}
 
-            {/* Links 3, 4, 5 (Why Us, ESG, Contact Us) */}
-            <Link href={navLinks[2].href} className="text-[14px] tracking-[0.1em] font-medium text-neutral-500 hover:text-neutral-900 uppercase transition-colors">{navLinks[2].label}</Link>
-            <Link href={navLinks[3].href} className="text-[14px] tracking-[0.1em] font-medium text-neutral-500 hover:text-neutral-900 uppercase transition-colors">{navLinks[3].label}</Link>
-            <Link href={navLinks[4].href} className="text-[14px] tracking-[0.1em] font-medium text-neutral-500 hover:text-neutral-900 uppercase transition-colors">{navLinks[4].label}</Link>
+            {/* Links 3, 4, 5 (Why Us, Quality & ESG, Contact Us) */}
+            <Link href={navLinks[2].href} className="group relative text-[13px] lg:text-[14px] tracking-[0.1em] font-medium text-neutral-700 uppercase hover:text-[#C89B3C] transition-colors py-2">
+              {navLinks[2].label}
+              <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#C89B3C] scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
+            </Link>
+            
+            <Link href={navLinks[3].href} className="group relative text-[13px] lg:text-[14px] tracking-[0.1em] font-medium text-neutral-700 uppercase hover:text-[#C89B3C] transition-colors py-2">
+              {navLinks[3].label}
+              <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#C89B3C] scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
+            </Link>
+            
+            <Link href={navLinks[4].href} className="group relative text-[13px] lg:text-[14px] tracking-[0.1em] font-medium text-neutral-700 uppercase hover:text-[#C89B3C] transition-colors py-2">
+              {navLinks[4].label}
+              <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#C89B3C] scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
+            </Link>
           </div>
 
           {/* 3. Social Icons (Right Aligned) */}
           <div className="hidden md:flex items-center justify-end w-48 space-x-3">
-            <a href="#" className="w-9 h-9 rounded-full bg-neutral-800 text-white flex items-center justify-center hover:bg-amber-600 transition-colors"><LinkedinIcon /></a>
-            <a href="#" className="w-9 h-9 rounded-full bg-neutral-800 text-white flex items-center justify-center hover:bg-amber-600 transition-colors"><YoutubeIcon /></a>
-            <a href="#" className="w-9 h-9 rounded-full bg-neutral-800 text-white flex items-center justify-center hover:bg-amber-600 transition-colors"><WhatsappIcon /></a>
+            {/* 🔥 Social icon hover colors also updated to match the gold theme */}
+            <a href="#" className="w-9 h-9 rounded-full bg-neutral-800 text-white flex items-center justify-center hover:bg-[#C89B3C] transition-colors"><LinkedinIcon /></a>
+            <a href="#" className="w-9 h-9 rounded-full bg-neutral-800 text-white flex items-center justify-center hover:bg-[#C89B3C] transition-colors"><YoutubeIcon /></a>
+            <a href="#" className="w-9 h-9 rounded-full bg-neutral-800 text-white flex items-center justify-center hover:bg-[#C89B3C] transition-colors"><WhatsappIcon /></a>
           </div>
 
           {/* Mobile Toggle */}
           <div className="md:hidden flex items-center">
-            <button onClick={() => setIsMobileOpen(!isMobileOpen)} className="text-neutral-800">
+            <button onClick={() => setIsMobileOpen(!isMobileOpen)} className="text-neutral-800 hover:text-[#C89B3C] transition-colors">
               {isMobileOpen ? <X size={32} /> : <Menu size={32} />}
             </button>
           </div>
@@ -134,24 +153,24 @@ export default function Navbar() {
       {isMobileOpen && (
         <div className="md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg h-screen overflow-y-auto pb-24">
           <div className="px-6 py-6 space-y-4">
-            {/* 🔥 Mobile Font Size Increased */}
+            
             {navLinks.slice(0, 2).map((item, index) => (
-              <Link key={index} href={item.href} onClick={() => setIsMobileOpen(false)} className="block py-3 text-base uppercase tracking-widest text-neutral-800 font-medium border-b border-gray-50">
+              <Link key={index} href={item.href} onClick={() => setIsMobileOpen(false)} className="block py-3 text-base uppercase tracking-widest text-neutral-800 font-medium border-b border-gray-50 hover:text-[#C89B3C] transition-colors">
                 {item.label}
               </Link>
             ))}
             
             {/* Products Mobile Section */}
             <div className="py-3">
-              <p className="text-xs uppercase tracking-[0.2em] text-amber-600 font-bold mb-5">Products</p>
+              <p className="text-xs uppercase tracking-[0.2em] text-[#C89B3C] font-bold mb-5">Products</p>
               {productMenu?.mainCategories.map((main: any) => (
                 <div key={main._id} className="mb-5 pl-2">
-                  <Link href={`/products/${main.slug}`} onClick={() => setIsMobileOpen(false)} className="block font-semibold text-neutral-800 uppercase text-sm tracking-wider mb-3">
+                  <Link href={`/products/${main.slug}`} onClick={() => setIsMobileOpen(false)} className="block font-semibold text-neutral-800 uppercase text-sm tracking-wider mb-3 hover:text-[#C89B3C] transition-colors">
                     {main.name}
                   </Link>
                   <div className="pl-5 space-y-3 border-l-2 border-neutral-100">
                     {main.subCategories.map((sub: any) => (
-                      <Link key={sub._id} href={`/products/${sub.slug}`} onClick={() => setIsMobileOpen(false)} className="block text-sm text-neutral-500 uppercase tracking-widest py-1">
+                      <Link key={sub._id} href={`/products/${sub.slug}`} onClick={() => setIsMobileOpen(false)} className="block text-sm text-neutral-500 uppercase tracking-widest py-1 hover:text-[#C89B3C] transition-colors">
                         {sub.name}
                       </Link>
                     ))}
@@ -161,7 +180,7 @@ export default function Navbar() {
             </div>
 
             {navLinks.slice(2).map((item, index) => (
-              <Link key={index} href={item.href} onClick={() => setIsMobileOpen(false)} className="block py-3 text-base uppercase tracking-widest text-neutral-800 font-medium border-b border-gray-50">
+              <Link key={index} href={item.href} onClick={() => setIsMobileOpen(false)} className="block py-3 text-base uppercase tracking-widest text-neutral-800 font-medium border-b border-gray-50 hover:text-[#C89B3C] transition-colors">
                 {item.label}
               </Link>
             ))}
