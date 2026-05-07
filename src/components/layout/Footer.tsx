@@ -31,12 +31,18 @@ export default function Footer() {
           {/* Col 1: Logo & Group Info */}
           <div>
             <div className="mb-8">
-               <span className="text-3xl font-light tracking-widest text-neutral-800 font-sans">
-                 MODA<span className="font-semibold text-neutral-900">SOURCE</span>
-               </span>
+              {/* 🔥 Original Image Logo Added Here */}
+              <Link href="/">
+                <img 
+                  src="/modsourcelogo.png" 
+                  alt="Moda Source Logo" 
+                  className="h-10 md:h-12 w-auto object-contain" 
+                />
+              </Link>
             </div>
+            {/* 🔥 Text updated as per client guidelines (JKB Textile FZCO) */}
             <div className="text-neutral-600 flex items-center gap-2 text-base">
-              Part of the <span className="font-sans font-bold text-xl text-neutral-800 flex items-center gap-1"><div className="w-4 h-4 rounded-full bg-red-600"></div>PDS</span> Group
+              Part of the <span className="font-sans font-bold text-xl text-neutral-800">JKB Textile FZCO</span>
             </div>
           </div>
 
