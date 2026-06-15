@@ -33,20 +33,19 @@ export default function HomePage() {
   ];
 
   return (
-    // 🔥 Font updated to Helvetica for the entire page
     <div className="flex flex-col min-h-screen bg-white selection:bg-[#C89B3C] selection:text-white" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>
       <Navbar />
       
       <main className="flex-grow w-full">
 
-        {/* 1. Hero Banner Section */}
-        <div className="w-full h-[60vh] md:h-[75vh] bg-neutral-900 relative">
+        {/* 1. Hero Banner Section - 🔥 Height Reduced to make bottom text visible without scrolling */}
+        <div className="w-full h-[40vh] md:h-[55vh] bg-neutral-900 relative overflow-hidden">
           {heroBanner?.mediaUrl && (
             <>
               {heroBanner.mediaType === "video" ? (
                 <video
                   src={heroBanner.mediaUrl}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-left"
                   autoPlay
                   muted
                   loop
@@ -56,22 +55,19 @@ export default function HomePage() {
                 <img
                   src={heroBanner.mediaUrl}
                   alt={heroBanner.title || "Hero Banner"}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-left"
                 />
               )}
             </>
           )}
-          {/* Subtle overlay for text readability */}
           <div className="absolute inset-0 bg-black/20"></div>
         </div>
 
-        {/* 2. Hero Text Section */}
-        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          {/* 🔥 New Headline */}
+        {/* 2. Hero Text Section - 🔥 Top padding slightly reduced to pull text up */}
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16">
           <h1 className="text-[40px] md:text-[56px] lg:text-[72px] font-bold text-neutral-900 mb-4 tracking-tight leading-[1.1]">
             Globally Connected,<br/>Locally Experienced
           </h1>
-          {/* 🔥 New Subtitle */}
           <p className="text-neutral-500 text-lg md:text-xl tracking-wide max-w-3xl">
             End-to-end solutions for apparel design and manufacturing.
           </p>
@@ -105,7 +101,7 @@ export default function HomePage() {
               ))}
             </div>
 
-            {/* Right: Masonry Image Grid (🔥 ALL LINKS FIXED) */}
+            {/* Right: Masonry Image Grid */}
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-3">
                 <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=800&q=80" alt="Tailor / Design" className="w-full aspect-square object-cover" />

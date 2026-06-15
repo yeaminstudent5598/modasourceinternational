@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation"; 
 import { Menu, X, ChevronDown, ChevronRight, PackageSearch } from "lucide-react";
 
 // Social Icons (LinkedIn, YouTube, WhatsApp)
@@ -10,22 +11,20 @@ const YoutubeIcon = () => (<svg xmlns="http://www.w3.org/2000/svg" width="16" he
 const WhatsappIcon = () => (<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>);
 
 export default function Navbar() {
+  const pathname = usePathname(); 
   const [productMenu, setProductMenu] = useState<any>(null);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [activeMainIndex, setActiveMainIndex] = useState<number | null>(null);
 
-  // 🔥 Menu Items Updated based on Client Feedback
   const navLinks = [
     { label: "About Us", href: "/about" },
-    { label: "Our Capabilities", href: "/services" }, // Changed from "Our Services"
-    // Products dropdown goes here automatically in the render
+    { label: "Our Capabilities", href: "/services" },
     { label: "Why Us", href: "/why-us" },
-    { label: "Quality & ESG", href: "/esg" }, // Changed from "ESG"
+    { label: "Quality & ESG", href: "/esg" },
     { label: "Contact Us", href: "/contact" }
   ];
 
   useEffect(() => {
-    // Dynamic products fetching
     const fetchCategories = async () => {
       try {
         const catRes = await fetch("/api/v1/categories");
@@ -51,49 +50,62 @@ export default function Navbar() {
     fetchCategories();
   }, []);
 
+  const isActive = (path: string) => pathname === path;
+  const isProductsActive = pathname.startsWith("/products");
+
+  const getLinkClasses = (path: string) => {
+    const active = isActive(path);
+    return `group relative text-[13px] lg:text-[14px] tracking-[0.1em] font-medium uppercase transition-colors py-2 ${active ? "text-[#C89B3C]" : "text-neutral-700 hover:text-[#C89B3C]"}`;
+  };
+
+  const getUnderlineClasses = (path: string) => {
+    const active = isActive(path);
+    return `absolute bottom-0 left-0 w-full h-[2px] bg-[#C89B3C] transition-transform origin-left duration-300 ${active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`;
+  };
+
   return (
-    // 🔥 Helvetica Font applied to the entire Navbar container
     <nav className="bg-white border-b border-gray-100 sticky top-0 z-50 shadow-sm" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>
-      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full  px-4 sm:px-8 md:px-12 lg:px-20 xl:px-24 mx-auto">
         <div className="flex justify-between items-center h-24">
           
-          {/* 1. Logo (Left Aligned) - 🔥 Updated to use your local image */}
-          <Link href="/" className="flex-shrink-0 flex items-center">
-            <img 
-              src="/modsourcelogo.png" 
-              alt="Moda Source Logo" 
-              className="h-10 md:h-14 w-auto object-contain" 
-            />
-          </Link>
+          {/* 1. Logo (Left Aligned - Fixed minimum width to balance layout) */}
+          <div className="flex mr-[96px] items-center lg:w-[220px]">
+            <Link href="/" className="flex-shrink-0">
+              <img 
+                src="/modsourcelogo.png" 
+                alt="Moda Source Logo" 
+                className="h-10 md:h-14 w-auto object-contain" 
+              />
+            </Link>
+          </div>
 
           {/* 2. Desktop Menu (Center Aligned) */}
-          <div className="hidden md:flex flex-1 justify-center items-center space-x-6 lg:space-x-10 h-full">
+          <div className="hidden lg:flex flex-1 justify-center items-center space-x-6 xl:space-x-10 h-full">
             
-            {/* Link 1 & 2 */}
-            <Link href={navLinks[0].href} className="group relative text-[13px] lg:text-[14px] tracking-[0.1em] font-medium text-neutral-700 uppercase hover:text-[#C89B3C] transition-colors py-2">
+            <Link href={navLinks[0].href} className={getLinkClasses(navLinks[0].href)}>
               {navLinks[0].label}
-              <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#C89B3C] scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
+              <span className={getUnderlineClasses(navLinks[0].href)}></span>
             </Link>
             
-            <Link href={navLinks[1].href} className="group relative text-[13px] lg:text-[14px] tracking-[0.1em] font-medium text-neutral-700 uppercase hover:text-[#C89B3C] transition-colors py-2">
+            <Link href={navLinks[1].href} className={getLinkClasses(navLinks[1].href)}>
               {navLinks[1].label}
-              <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#C89B3C] scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
+              <span className={getUnderlineClasses(navLinks[1].href)}></span>
             </Link>
 
-            {/* Dynamic Products Nested Menu (Middle) */}
-            {productMenu && (
-              <div 
-                className="relative h-full flex items-center group cursor-pointer"
-                onMouseLeave={() => setActiveMainIndex(null)}
-              >
-                <div className="group/dropdown relative flex items-center gap-1.5 text-[13px] lg:text-[14px] tracking-[0.1em] font-medium text-neutral-700 uppercase hover:text-[#C89B3C] transition-colors py-2">
-                  <PackageSearch size={18} className="text-[#C89B3C]" />
-                  {productMenu.label}
-                  <ChevronDown size={16} className="mt-0.5 text-neutral-400 group-hover:rotate-180 transition-transform" />
-                  <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#C89B3C] scale-x-0 group-hover/dropdown:scale-x-100 transition-transform origin-left duration-300"></span>
-                </div>
+            {/* 🔥 FIX: Products menu is ALWAYS rendered so it doesn't jump. Only the dropdown waits for data. */}
+            <div 
+              className="relative h-full flex items-center group cursor-pointer"
+              onMouseLeave={() => setActiveMainIndex(null)}
+            >
+              <div className={`group/dropdown relative flex items-center gap-1.5 text-[13px] lg:text-[14px] tracking-[0.1em] font-medium uppercase transition-colors py-2 ${isProductsActive ? "text-[#C89B3C]" : "text-neutral-700 hover:text-[#C89B3C]"}`}>
+                <PackageSearch size={18} className="text-[#C89B3C]" />
+                PRODUCTS
+                <ChevronDown size={16} className={`mt-0.5 transition-transform duration-300 group-hover:rotate-180 ${isProductsActive ? "text-[#C89B3C]" : "text-neutral-400"}`} />
+                <span className={`absolute bottom-0 left-0 w-full h-[2px] bg-[#C89B3C] transition-transform origin-left duration-300 ${isProductsActive ? "scale-x-100" : "scale-x-0 group-hover/dropdown:scale-x-100"}`}></span>
+              </div>
 
-                {/* Dropdowns - Clean white with subtle shadow */}
+              {/* Dropdown appears only when data is fetched */}
+              {productMenu && productMenu.mainCategories && (
                 <div className="absolute top-[calc(100%-1px)] left-1/2 -translate-x-1/2 w-[280px] bg-white shadow-md border border-gray-100 py-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
                   {productMenu.mainCategories.map((main: any, idx: number) => (
                     <div key={main._id} className="relative group/sub" onMouseEnter={() => setActiveMainIndex(idx)}>
@@ -114,65 +126,66 @@ export default function Navbar() {
                     </div>
                   ))}
                 </div>
-              </div>
-            )}
+              )}
+            </div>
 
-            {/* Links 3, 4, 5 (Why Us, Quality & ESG, Contact Us) */}
-            <Link href={navLinks[2].href} className="group relative text-[13px] lg:text-[14px] tracking-[0.1em] font-medium text-neutral-700 uppercase hover:text-[#C89B3C] transition-colors py-2">
+            <Link href={navLinks[2].href} className={getLinkClasses(navLinks[2].href)}>
               {navLinks[2].label}
-              <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#C89B3C] scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
+              <span className={getUnderlineClasses(navLinks[2].href)}></span>
             </Link>
             
-            <Link href={navLinks[3].href} className="group relative text-[13px] lg:text-[14px] tracking-[0.1em] font-medium text-neutral-700 uppercase hover:text-[#C89B3C] transition-colors py-2">
+            <Link href={navLinks[3].href} className={getLinkClasses(navLinks[3].href)}>
               {navLinks[3].label}
-              <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#C89B3C] scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
+              <span className={getUnderlineClasses(navLinks[3].href)}></span>
             </Link>
             
-            <Link href={navLinks[4].href} className="group relative text-[13px] lg:text-[14px] tracking-[0.1em] font-medium text-neutral-700 uppercase hover:text-[#C89B3C] transition-colors py-2">
+            <Link href={navLinks[4].href} className={getLinkClasses(navLinks[4].href)}>
               {navLinks[4].label}
-              <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#C89B3C] scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
+              <span className={getUnderlineClasses(navLinks[4].href)}></span>
             </Link>
           </div>
 
-          {/* 3. Social Icons (Right Aligned) */}
-          <div className="hidden md:flex items-center justify-end w-48 space-x-3">
-            {/* 🔥 Social icon hover colors also updated to match the gold theme */}
-            <a href="#" className="w-9 h-9 rounded-full bg-neutral-800 text-white flex items-center justify-center hover:bg-[#C89B3C] transition-colors"><LinkedinIcon /></a>
-            <a href="#" className="w-9 h-9 rounded-full bg-neutral-800 text-white flex items-center justify-center hover:bg-[#C89B3C] transition-colors"><YoutubeIcon /></a>
-            <a href="#" className="w-9 h-9 rounded-full bg-neutral-800 text-white flex items-center justify-center hover:bg-[#C89B3C] transition-colors"><WhatsappIcon /></a>
+          {/* 3. Social Icons (Right Aligned - Match Left Width for perfect centering) */}
+          <div className="flex items-center justify-end lg:w-[220px]">
+            <div className="hidden lg:flex items-center space-x-3">
+              <a href="#" className="w-9 h-9 rounded-full bg-neutral-800 text-white flex items-center justify-center hover:bg-[#C89B3C] transition-colors"><LinkedinIcon /></a>
+              <a href="#" className="w-9 h-9 rounded-full bg-neutral-800 text-white flex items-center justify-center hover:bg-[#C89B3C] transition-colors"><YoutubeIcon /></a>
+              <a href="#" className="w-9 h-9 rounded-full bg-neutral-800 text-white flex items-center justify-center hover:bg-[#C89B3C] transition-colors"><WhatsappIcon /></a>
+            </div>
+
+            {/* Mobile Toggle */}
+            <div className="lg:hidden flex items-center ml-4">
+              <button onClick={() => setIsMobileOpen(!isMobileOpen)} className="text-neutral-800 hover:text-[#C89B3C] transition-colors">
+                {isMobileOpen ? <X size={32} /> : <Menu size={32} />}
+              </button>
+            </div>
           </div>
 
-          {/* Mobile Toggle */}
-          <div className="md:hidden flex items-center">
-            <button onClick={() => setIsMobileOpen(!isMobileOpen)} className="text-neutral-800 hover:text-[#C89B3C] transition-colors">
-              {isMobileOpen ? <X size={32} /> : <Menu size={32} />}
-            </button>
-          </div>
         </div>
       </div>
 
       {/* Mobile Menu */}
       {isMobileOpen && (
-        <div className="md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg h-screen overflow-y-auto pb-24">
+        <div className="lg:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg h-screen overflow-y-auto pb-24">
           <div className="px-6 py-6 space-y-4">
             
             {navLinks.slice(0, 2).map((item, index) => (
-              <Link key={index} href={item.href} onClick={() => setIsMobileOpen(false)} className="block py-3 text-base uppercase tracking-widest text-neutral-800 font-medium border-b border-gray-50 hover:text-[#C89B3C] transition-colors">
+              <Link key={index} href={item.href} onClick={() => setIsMobileOpen(false)} className={`block py-3 text-base uppercase tracking-widest font-medium border-b border-gray-50 transition-colors ${isActive(item.href) ? "text-[#C89B3C]" : "text-neutral-800 hover:text-[#C89B3C]"}`}>
                 {item.label}
               </Link>
             ))}
             
             {/* Products Mobile Section */}
             <div className="py-3">
-              <p className="text-xs uppercase tracking-[0.2em] text-[#C89B3C] font-bold mb-5">Products</p>
-              {productMenu?.mainCategories.map((main: any) => (
+              <p className={`text-xs uppercase tracking-[0.2em] font-bold mb-5 ${isProductsActive ? "text-[#C89B3C]" : "text-neutral-500"}`}>Products</p>
+              {productMenu?.mainCategories?.map((main: any) => (
                 <div key={main._id} className="mb-5 pl-2">
-                  <Link href={`/products/${main.slug}`} onClick={() => setIsMobileOpen(false)} className="block font-semibold text-neutral-800 uppercase text-sm tracking-wider mb-3 hover:text-[#C89B3C] transition-colors">
+                  <Link href={`/products/${main.slug}`} onClick={() => setIsMobileOpen(false)} className={`block font-semibold uppercase text-sm tracking-wider mb-3 transition-colors ${pathname === `/products/${main.slug}` ? "text-[#C89B3C]" : "text-neutral-800 hover:text-[#C89B3C]"}`}>
                     {main.name}
                   </Link>
                   <div className="pl-5 space-y-3 border-l-2 border-neutral-100">
-                    {main.subCategories.map((sub: any) => (
-                      <Link key={sub._id} href={`/products/${sub.slug}`} onClick={() => setIsMobileOpen(false)} className="block text-sm text-neutral-500 uppercase tracking-widest py-1 hover:text-[#C89B3C] transition-colors">
+                    {main.subCategories?.map((sub: any) => (
+                      <Link key={sub._id} href={`/products/${sub.slug}`} onClick={() => setIsMobileOpen(false)} className={`block text-sm uppercase tracking-widest py-1 transition-colors ${pathname === `/products/${sub.slug}` ? "text-[#C89B3C] font-semibold" : "text-neutral-500 hover:text-[#C89B3C]"}`}>
                         {sub.name}
                       </Link>
                     ))}
@@ -182,7 +195,7 @@ export default function Navbar() {
             </div>
 
             {navLinks.slice(2).map((item, index) => (
-              <Link key={index} href={item.href} onClick={() => setIsMobileOpen(false)} className="block py-3 text-base uppercase tracking-widest text-neutral-800 font-medium border-b border-gray-50 hover:text-[#C89B3C] transition-colors">
+              <Link key={index} href={item.href} onClick={() => setIsMobileOpen(false)} className={`block py-3 text-base uppercase tracking-widest font-medium border-b border-gray-50 transition-colors ${isActive(item.href) ? "text-[#C89B3C]" : "text-neutral-800 hover:text-[#C89B3C]"}`}>
                 {item.label}
               </Link>
             ))}

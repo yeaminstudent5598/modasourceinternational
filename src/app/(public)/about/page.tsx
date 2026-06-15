@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { CheckCircle2, Globe2, Building2, MapPin, Factory } from "lucide-react";
+import { CheckCircle2 } from "lucide-react"; // 🔥 Removed unused icons since we are using flags now
 
 export default function AboutPage() {
   const [brands, setBrands] = useState<any[]>([]);
@@ -39,30 +39,31 @@ export default function AboutPage() {
     "Innovation-led growth across product and supply chain"
   ];
 
+  // 🔥 Updated: Replaced Lucide Icons with Small Country Flags
   const globalPresence = [
+    {
+      country: "Bangladesh",
+      role: "Manufacturing HQ",
+      icon: <img src="https://flagcdn.com/bd.svg" alt="Bangladesh Flag" className="h-8 w-auto object-cover rounded-sm shadow-sm mb-4" />,
+      desc: "Our core manufacturing base, delivering large-scale production with strong expertise across knit, woven, and denim categories."
+    },
     {
       country: "Dubai",
       role: "Financial Hub",
-      icon: <Building2 size={32} className="text-[#C89B3C] mb-4" />,
+      icon: <img src="https://flagcdn.com/ae.svg" alt="UAE Flag" className="h-8 w-auto object-cover rounded-sm shadow-sm mb-4" />,
       desc: "A strategic financial center supporting global transactions, trade facilitation, and operational efficiency."
     },
     {
       country: "China",
       role: "Material Sourcing",
-      icon: <Globe2 size={32} className="text-[#C89B3C] mb-4" />,
+      icon: <img src="https://flagcdn.com/cn.svg" alt="China Flag" className="h-8 w-auto object-cover rounded-sm shadow-sm mb-4" />,
       desc: "A key sourcing hub for fabrics, trims, and raw materials—ensuring access to innovation, variety, and competitive pricing."
     },
     {
       country: "Chile",
       role: "Sales & Design Office",
-      icon: <MapPin size={32} className="text-[#C89B3C] mb-4" />,
+      icon: <img src="https://flagcdn.com/cl.svg" alt="Chile Flag" className="h-8 w-auto object-cover rounded-sm shadow-sm mb-4" />,
       desc: "Our customer-facing hub supporting design, development, and business growth across LATAM markets."
-    },
-    {
-      country: "Bangladesh",
-      role: "Manufacturing HQ",
-      icon: <Factory size={32} className="text-[#C89B3C] mb-4" />,
-      desc: "Our core manufacturing base, delivering large-scale production with strong expertise across knit, woven, and denim categories."
     }
   ];
 
@@ -152,11 +153,11 @@ export default function AboutPage() {
 
       {/* 3. Mission & Vision Section */}
       <div className="bg-[#fafafa] py-24 border-y border-neutral-100">
-        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 md:gap-20">
-            
-            {/* Our Mission */}
-            <div className="bg-white p-10 md:p-12 border border-neutral-100 shadow-sm rounded-sm hover:shadow-lg transition-shadow duration-300">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
+          
+          {/* Our Mission (Text Left, Image Right) */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <div className="order-2 lg:order-1 bg-white p-10 shadow-sm border border-neutral-100 rounded-sm">
               <h3 className="text-3xl md:text-4xl font-bold text-neutral-900 mb-6">Our Mission</h3>
               <p className="text-lg text-neutral-600 mb-8 font-medium">
                 To be a trusted apparel sourcing partner—delivering customer-centric, flexible, and cost-efficient solutions through innovation, transparency, and operational excellence.
@@ -170,9 +171,17 @@ export default function AboutPage() {
                 ))}
               </ul>
             </div>
+            <div className="order-1 lg:order-2 h-[400px] lg:h-full relative rounded-sm overflow-hidden shadow-lg">
+              <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80" alt="Our Mission" className="w-full h-full object-cover" />
+            </div>
+          </div>
 
-            {/* Our Vision */}
-            <div className="bg-white p-10 md:p-12 border border-neutral-100 shadow-sm rounded-sm hover:shadow-lg transition-shadow duration-300">
+          {/* Our Vision (Image Left, Text Right) */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <div className="h-[400px] lg:h-full relative rounded-sm overflow-hidden shadow-lg">
+              <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80" alt="Our Vision" className="w-full h-full object-cover" />
+            </div>
+            <div className="bg-white p-10 shadow-sm border border-neutral-100 rounded-sm">
               <h3 className="text-3xl md:text-4xl font-bold text-neutral-900 mb-6">Our Vision</h3>
               <p className="text-lg text-neutral-600 mb-8 font-medium">
                 To become a globally preferred sourcing platform driven by customer value, people excellence, and smart innovation.
@@ -186,12 +195,12 @@ export default function AboutPage() {
                 ))}
               </ul>
             </div>
-
           </div>
+
         </div>
       </div>
 
-      {/* 4. Global Presence */}
+      {/* 4. Global Presence (Flags instead of Icons) */}
       <div className="py-24 max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-4xl mx-auto mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight mb-6">Our Global Presence</h2>
@@ -212,17 +221,34 @@ export default function AboutPage() {
         </div>
       </div>
 
-      {/* 5. Customers & Brands Marquee */}
-      <div className="py-20 bg-neutral-50 border-y border-neutral-100 overflow-hidden marquee-container">
-        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 mb-12">
-          <div className="text-center max-w-3xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-neutral-900 tracking-tight mb-6">
-              Our Customers
-            </h2>
-            <p className="text-lg text-neutral-600 leading-relaxed">
-              Our diverse clientele in the fashion and apparel industry spans the globe, encompassing a wide array of international brands, retailers, and manufacturers.
-            </p>
+      {/* 5. Our Customers */}
+      <div className="py-24 bg-neutral-50 border-t border-neutral-200">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div>
+               <h2 className="text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight mb-6">
+                Our Customers
+              </h2>
+              <div className="w-16 h-1 bg-[#C89B3C] mb-8"></div>
+              <p className="text-lg text-neutral-600 leading-relaxed max-w-lg">
+                Our diverse clientele in the fashion and apparel industry spans the globe, encompassing a wide array of international brands, retailers, and manufacturers.
+              </p>
+            </div>
+            <div>
+              <img 
+                src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=70" 
+                className="w-full h-auto object-cover grayscale opacity-80" 
+                alt="Global Reach Map" 
+              />
+            </div>
           </div>
+        </div>
+      </div>
+
+      {/* 6. Brands We Are Working */}
+      <div className="py-20 bg-white overflow-hidden marquee-container">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 mb-12 text-center">
+          <h3 className="text-3xl font-bold text-neutral-900 tracking-tight">Brands We Are Working</h3>
         </div>
 
         {brands.length > 0 && (
@@ -239,7 +265,47 @@ export default function AboutPage() {
         )}
       </div>
 
-      {/* 6. Mission 2030 */}
+      {/* 7. Our Team Section */}
+      <div className="bg-[#fafafa] py-24 border-t border-neutral-200">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <h2 className="text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight mb-6">
+                Our Team
+              </h2>
+              <h4 className="text-sm font-bold text-[#C89B3C] mb-6 uppercase tracking-widest">Working at Moda Source</h4>
+              <p className="text-lg text-neutral-600 leading-relaxed text-justify">
+                Modasource International is a dynamic and young organization that prides itself on a culture of entrepreneurship and employee ownership. Every team member is considered its most valuable asset, and the company is committed to their professional development. By providing extensive training and fostering an engaging and supportive environment, we ensure that each employee has the opportunity to grow and thrive. This approach not only drives innovation and excellence but also builds a strong, motivated workforce dedicated to the company's success.
+              </p>
+            </div>
+            <div>
+               <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=800&q=70" className="w-full h-[400px] object-cover rounded-sm shadow-md grayscale-[20%]" alt="Our Team" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 8. Our Founder Section */}
+      <div className="bg-neutral-900 text-white py-24">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div className="order-2 lg:order-1">
+               <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=600&q=80" className="w-full max-w-md mx-auto object-cover rounded-sm grayscale" alt="Our Founder" />
+            </div>
+            <div className="order-1 lg:order-2 space-y-6">
+              <h4 className="text-sm font-bold text-[#C89B3C] uppercase tracking-widest mb-2">Our Founder</h4>
+              <p className="text-lg leading-relaxed text-neutral-300 text-justify">
+                Our Founder began his illustrious journey in the apparel industry in 1994, steadily rising through the ranks from a trainee to roles in product development, technical operations, merchandising, and factory management. With over 30 years of diverse experience, he founded Moda Source to redefine the art of sourcing by seamlessly integrating creativity with practicality.
+              </p>
+              <p className="text-lg leading-relaxed text-neutral-300 text-justify">
+                Under his visionary leadership, the company has evolved into a premier sourcing solutions provider, celebrated for its innovative approach to fabrics, sustainability, global sourcing, and design.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 9. Mission 2030 */}
       <div className="bg-[#111] text-white py-24 md:py-32">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
           
